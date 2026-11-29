@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffe9ef">
+<title>Саған хат 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ffd9e3;--pink2:#ffb8cb;--cream:#fff7ef;--lav:#ebe3ff;--lav2:#cdbdf6;
+  --cherry:#b3173f;--cherry2:#870f2f;--ink:#4a2f3d;--ink2:#80606f;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  position:fixed;inset:0;display:flex;justify-content:center;
+  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);
+  background:#f1e4ef radial-gradient(circle at 20% 10%,#ffe3ec 0,transparent 40%),radial-gradient(circle at 80% 90%,#e6dcff 0,transparent 45%);
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+button{font-family:inherit;color:inherit;cursor:pointer}
+#app{
+  position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;overflow:hidden;overflow:clip;
+  background:linear-gradient(165deg,#fff7ef 0%,#ffeaf0 55%,#efe7ff 100%);isolation:isolate;
+}
+#app::before,#app::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+#app::before{width:260px;height:260px;left:-90px;top:-70px;background:radial-gradient(circle,#ffd3df 0,transparent 70%)}
+#app::after{width:300px;height:300px;right:-120px;bottom:-90px;background:radial-gradient(circle,#ddd0ff 0,transparent 70%)}
+@media (min-width:500px){#app{box-shadow:0 0 0 1px rgba(74,47,61,.06),0 30px 80px rgba(120,60,100,.2)}}
+
+.screen{
+  position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));text-align:center;
+}
+.screen.active{display:flex}
+.screen{overflow:clip}
+#s-final .letter{overflow-y:auto}
+h1{font-size:clamp(23px,7vw,28px);font-weight:900;line-height:1.15}
+h2{font-size:clamp(21px,6.2vw,25px);font-weight:900;line-height:1.2}
+.sub{font-size:16px;font-weight:700;color:var(--ink2);line-height:1.35;min-height:1.35em}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:32px;padding:0 12px;border-radius:99px;background:#fff;color:var(--cherry);font-weight:900;font-size:15px;box-shadow:0 3px 0 #f1cbd7}
+.row h2{font-size:clamp(19px,5.6vw,23px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left}
+.btn{
+  min-height:58px;padding:0 30px;border:none;border-radius:999px;background:var(--cherry);color:#fff;
+  font-size:18px;font-weight:900;letter-spacing:.2px;white-space:nowrap;
+  box-shadow:0 6px 0 var(--cherry2),0 14px 26px rgba(179,23,63,.28);transition:transform .12s,box-shadow .12s;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--cherry2),0 6px 14px rgba(179,23,63,.25)}
+.reveal{visibility:hidden;opacity:0}
+
+/* ---------- мысық ---------- */
+.cat{position:relative;width:110px;flex:none;cursor:pointer;touch-action:manipulation}
+.cat-b{width:100%}
+.cat svg{display:block;width:100%;height:auto;overflow:visible}
+.cat .e-happy,.cat .brows,.cat .tear,.cat .m-happy,.cat .m-sad{display:none}
+.cat.happy .e-norm,.cat.happy .m-norm{display:none}
+.cat.happy .e-happy,.cat.happy .m-happy{display:inline}
+.cat.sad .brows,.cat.sad .tear,.cat.sad .m-sad{display:inline}
+.cat.sad .m-norm{display:none}
+.cat .blink{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.cat .tail{transform-origin:112px 104px;animation:wag 1.4s ease-in-out infinite alternate}
+.cat.happy .tail{animation-duration:.35s}
+.cat .tear{animation:tear 1.1s ease-in infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes wag{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+@keyframes tear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}
+.bubble{
+  position:absolute;bottom:calc(100% + 4px);left:50%;width:max-content;max-width:230px;
+  padding:9px 13px;border-radius:16px;background:#fff;color:var(--ink);font-size:14px;font-weight:800;line-height:1.25;
+  box-shadow:0 6px 18px rgba(74,47,61,.14);opacity:0;transform:translate(-50%,8px) scale(.85);
+  transition:opacity .22s,transform .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:3;
+}
+.bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
+.bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.cat.bubble-l .bubble{left:auto;right:0;transform:translate(0,8px) scale(.85);transform-origin:right bottom}
+.cat.bubble-l .bubble.show{transform:translate(0,0) scale(1)}
+.cat.bubble-l .bubble::after{left:auto;right:26px}
+
+/* ---------- 1. конверт ---------- */
+.top-note{font-size:20px;font-weight:900;color:var(--cherry)}
+.env-wrap{animation:float 3.4s ease-in-out infinite;margin:26px 0 6px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.env{position:relative;width:min(80vw,310px);aspect-ratio:1.5;perspective:900px}
+.env-back{position:absolute;inset:0;border-radius:16px;background:#f5a3b9;box-shadow:0 20px 40px rgba(179,23,63,.22)}
+.env-letter{
+  position:absolute;left:7%;right:7%;top:6%;height:86%;z-index:2;border-radius:12px;background:var(--cream);
+  padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;box-shadow:0 2px 10px rgba(0,0,0,.06)
+}
+.env-letter b{font-size:18px;font-weight:900;color:var(--cherry)}
+.env-letter span{font-size:13.5px;font-weight:800;color:var(--ink2);line-height:1.3}
+.env-letter i{display:block;width:70%;height:3px;border-radius:3px;background:#f3dde5}
+.env-front{
+  position:absolute;inset:0;z-index:3;border-radius:16px;background:#ffc6d5;
+  clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 14px;text-align:left
+}
+.env-front b{font-size:17px;font-weight:900;color:var(--ink)}
+.env-front small{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.env-flap{
+  position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:50% 0;
+  background:#f28aa8;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:16px 16px 0 0
+}
+.seal{
+  position:absolute;left:50%;top:58%;width:48px;height:48px;margin:-24px 0 0 -24px;z-index:5;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#d8325c,var(--cherry) 65%);display:grid;place-items:center;
+  box-shadow:0 4px 10px rgba(135,15,47,.35),inset 0 0 0 4px rgba(255,255,255,.18)
+}
+.seal svg{width:24px;height:24px}
+.hold{
+  position:relative;overflow:hidden;width:min(80vw,300px);min-height:64px;border:none;border-radius:999px;background:#fff;
+  font-size:19px;font-weight:900;color:var(--ink);touch-action:none;
+  box-shadow:0 6px 0 #f0c6d4,0 14px 30px rgba(179,23,63,.16);transition:transform .15s
+}
+.hold.holding{transform:scale(.96)}
+.hold .fill{position:absolute;inset:0;background:linear-gradient(90deg,#ffc8d7,#ff8fb0);transform-origin:left center;transform:scaleX(0)}
+.hold .lbl{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;pointer-events:none}
+.hold .lbl svg{width:22px;height:22px;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.22)}60%{transform:scale(.95)}}
+.peek-cat{position:absolute;right:14px;bottom:-34px;width:96px}
+
+/* ---------- 2. тексеру ---------- */
+.bar-wrap{position:relative;width:min(84vw,320px);padding-top:88px;margin-top:30px}
+.bar{position:relative;height:26px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:0 0 0 4px #fff,0 8px 18px rgba(179,23,63,.14)}
+.bar-fill{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(45deg,#ff8fb0 0 12px,#ffb8cb 12px 24px);background-size:34px 34px;animation:stripes .7s linear infinite}
+.bar.stuck .bar-fill{animation-play-state:paused;filter:saturate(.55)}
+@keyframes stripes{to{background-position:34px 0}}
+.bar-cat{position:absolute;left:0;top:18px;width:76px;z-index:2}
+.bar-cat .cat,.peek-cat .cat,.f-cat .cat{width:100%}
+.pct{font-size:44px;font-weight:900;color:var(--cherry);line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+
+/* ---------- 3. тест ---------- */
+.quiz-cat{margin-top:48px}
+.quiz-q{min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.opts{display:flex;flex-direction:column;gap:12px;width:100%}
+.opt{
+  width:100%;min-height:58px;padding:10px 18px;border:3px solid transparent;border-radius:20px;background:#fff;
+  font-size:17px;font-weight:800;line-height:1.25;box-shadow:0 5px 0 #f0cbd8;transition:background .2s,border-color .2s,opacity .2s
+}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 #f0cbd8}
+.opt.right{background:#ffe0e9;border-color:var(--cherry);color:var(--cherry)}
+.opt.wrong{background:#f4eff2;color:#a99aa2;text-decoration:line-through;box-shadow:0 5px 0 #e6dde2}
+#flash{position:absolute;inset:0;z-index:57;pointer-events:none;background:#ff5c85;opacity:0}
+
+/* ---------- 4. естеліктер ---------- */
+.stack{position:relative;width:100%;height:min(56dvh,430px);touch-action:none;flex:none}
+.pol{
+  position:absolute;left:50%;top:50%;width:min(72vw,272px,calc(min(56dvh,430px)*.7));
+  padding:12px 12px 0;border-radius:6px;background:#fff;box-shadow:0 10px 28px rgba(74,47,61,.18);touch-action:none;cursor:grab;will-change:transform
+}
+.pol.drag{cursor:grabbing;box-shadow:0 22px 44px rgba(74,47,61,.25)}
+.pol-ph img{object-position:var(--pos,50% 50%)}
+.pol-ph{position:relative;aspect-ratio:1;overflow:hidden;border-radius:2px;background:#f3e8ee}
+.pol-ph img,.sc-photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.pol-cap{min-height:62px;display:flex;align-items:center;justify-content:center;padding:8px 4px 12px;font-size:15px;font-weight:800;line-height:1.25}
+.ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;
+  background:radial-gradient(circle at 30% 25%,#fff 0,transparent 45%),linear-gradient(140deg,#ffd9e3,#e4d9ff);color:var(--ink2)
+}
+.ph svg{width:56px;height:56px;filter:drop-shadow(0 4px 8px rgba(179,23,63,.25))}
+.ph b{font-size:15px;font-weight:900;color:var(--ink)}
+.ph small{font-size:11.5px;font-weight:700;opacity:.75;font-family:ui-monospace,Menlo,Consolas,monospace}
+.mem-count{font-weight:900;color:var(--cherry)}
+.pol.legend{background:linear-gradient(135deg,#fff6d6,#fff,#ffe7f0);box-shadow:0 0 0 3px #f2c14e,0 0 26px rgba(242,193,78,.65),0 10px 28px rgba(74,47,61,.18)}
+.pol.legend .pol-cap{color:#a06a00}
+.legend-cover{
+  position:absolute;top:12px;left:12px;right:12px;aspect-ratio:1;z-index:2;border-radius:2px;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;
+  background:linear-gradient(135deg,#ffb3c6,#cdbdf6,#ffe29a,#ff8fb0,#cdbdf6);background-size:300% 300%;animation:holo 3.5s ease infinite;color:var(--ink)
+}
+.legend-cover .lock{font-size:46px;line-height:1;filter:drop-shadow(0 4px 6px rgba(74,47,61,.25))}
+.legend-cover b{font-size:18px;font-weight:900;letter-spacing:.5px}
+.legend-cover span{font-size:14px;font-weight:800}
+.taps{display:flex;gap:7px;margin-top:2px}
+.taps i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 2px rgba(74,47,61,.25);transition:background .2s,transform .2s}
+.taps i.on{background:#fff;transform:scale(1.25);box-shadow:0 0 10px #fff,inset 0 0 0 2px #f2c14e}
+@keyframes holo{50%{background-position:100% 100%}}
+
+/* ---------- 5. себептер ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:12px;width:100%;flex:1;min-height:0;max-height:540px}
+.flip{border:none;background:none;padding:0;perspective:900px;min-height:92px}
+.flip:nth-child(5){grid-column:span 2}
+.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.face{
+  position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 12px;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 5px 0 rgba(74,47,61,.08),0 10px 20px rgba(74,47,61,.08)
+}
+.front b{font-size:38px;font-weight:900;line-height:1;color:#fff;text-shadow:0 3px 0 rgba(135,15,47,.25)}
+.front span{font-size:14px;font-weight:900;color:#fff;opacity:.95}
+.front small{font-size:12px;font-weight:800;color:#fff;opacity:.85}
+.back{transform:rotateY(180deg);background:#fff;font-size:clamp(12.5px,3.7vw,15px);font-weight:800;line-height:1.3;border:3px solid var(--pink2)}
+
+/* ---------- 6. ойын ---------- */
+.game{
+  position:relative;width:100%;flex:1;min-height:0;max-height:580px;border-radius:24px;overflow:hidden;touch-action:none;
+  background:linear-gradient(#fffaf6,#ffeef3);box-shadow:inset 0 0 0 3px #fff,0 10px 28px rgba(179,23,63,.12)
+}
+.game canvas{display:block;touch-action:none}
+.game-fx{position:absolute;inset:0;pointer-events:none}
+.game-fx .mh{position:absolute;left:0;top:0;width:30px;height:30px}
+.big-heart{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;filter:drop-shadow(0 12px 24px rgba(179,23,63,.35))}
+.big-heart.pulse{animation:beat 1.1s ease-in-out infinite}
+
+/* ---------- 7. сырлы сурет ---------- */
+.scratch{
+  position:relative;height:min(50dvh,380px);aspect-ratio:4/5;flex:none;border-radius:20px;overflow:hidden;background:#fff;touch-action:none;
+  box-shadow:0 0 0 8px #fff,0 18px 40px rgba(74,47,61,.2)
+}
+.sc-photo{position:absolute;inset:0}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sc-cap{font-size:17px;font-weight:900;color:var(--cherry);min-height:1.3em}
+
+/* ---------- 8. свидание ---------- */
+.big-q{font-size:clamp(25px,7.6vw,31px)}
+.date-area{position:relative;width:100%;height:min(240px,34dvh);flex:none}
+.date-area .btn{position:absolute;top:50%;min-width:118px;padding:0 22px}
+#yesBtn{left:28%;z-index:1}
+#noBtn{left:72%;z-index:2;background:#fff;color:var(--ink);box-shadow:0 6px 0 #ead2db,0 12px 22px rgba(74,47,61,.12)}
+#noBtn.giveup{background:var(--cherry);color:#fff;box-shadow:0 6px 0 var(--cherry2),0 14px 26px rgba(179,23,63,.28)}
+
+/* ---------- 9. финал ---------- */
+#s-final{background:radial-gradient(ellipse at 50% 0%,#3d2559 0%,#24153a 45%,#150c22 100%);justify-content:flex-start;color:#fff}
+#fCanvas{position:absolute;inset:0;width:100%;height:100%}
+.final-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;gap:10px}
+.f-space{height:34%;flex:none;width:100%}
+.f-cat{width:88px}
+.f-cat.dance .cat-b{animation:dance .55s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes dance{0%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(0) translateY(-12px)}100%{transform:rotate(12deg) translateY(0)}}
+.letter{
+  flex:1;min-height:0;width:100%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+  padding:18px 18px 20px;border-radius:22px;background:rgba(255,247,239,.96);color:var(--ink);text-align:left;
+  font-size:16.5px;font-weight:700;line-height:1.5;white-space:pre-wrap;box-shadow:0 14px 40px rgba(0,0,0,.35);
+  -webkit-user-select:text;user-select:text
+}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--cherry);animation:caret .8s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+#againBtn{flex:none}
+
+/* ---------- жалпы қабаттар ---------- */
+#iris{position:absolute;inset:0;z-index:60;display:none;background:radial-gradient(circle at 50% 50%,#ff8fb0 0,#d0285a 45%,#b3173f 75%)}
+#iris svg{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+#tap{position:absolute;inset:0;pointer-events:none;z-index:56;overflow:hidden}
+.th{position:absolute;left:0;top:0;width:18px;height:18px}
+.music{
+  position:absolute;z-index:58;top:max(12px,env(safe-area-inset-top));right:12px;width:46px;height:46px;border:none;border-radius:50%;
+  background:rgba(255,255,255,.8);box-shadow:0 4px 12px rgba(74,47,61,.15);display:grid;place-items:center
+}
+.music svg{width:22px;height:22px}
+.music .slash{display:none}
+.music.off .slash{display:inline}
+.music.off .waves{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 1. Конверт -->
+  <section class="screen" id="s-env">
+    <div class="top-note" data-in>Саған хат келді 💌</div>
+    <div class="env-wrap" data-in>
+      <div class="env" id="env">
+        <div class="env-back"></div>
+        <div class="env-letter" id="letter">
+          <b id="letterHi"></b>
+          <span>Ішінде саған кішкене сюрприз бар. Дайынсың ба?</span>
+          <i></i><i></i>
+        </div>
+        <div class="env-front">
+          <b id="envTo"></b>
+          <small>Кімнен: өзің білесің 😏</small>
+        </div>
+        <div class="env-flap" id="flap"></div>
+        <div class="seal" id="seal"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+      </div>
+    </div>
+    <p class="sub" id="envHint" data-in>Ашу үшін батырманы басып тұр 👇</p>
+    <div style="position:relative;display:grid;place-items:center" data-in>
+      <button class="hold" id="holdBtn" aria-label="Басып тұр">
+        <span class="fill" id="holdFill"></span>
+        <span class="lbl"><svg viewBox="0 0 24 24"><path fill="#b3173f" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span>Басып тұр</span></span>
+      </button>
+      <button class="btn reveal" id="envGo" style="position:absolute">Кеттік! 💗</button>
+    </div>
+    <div class="peek-cat" id="envCat"></div>
+  </section>
+
+  <!-- 2. Тексеру -->
+  <section class="screen" id="s-check">
+    <h1 id="chkTitle" data-in></h1>
+    <p class="sub" id="chkText" data-in>Қазір тексеріп көрем 🔍</p>
+    <div class="bar-wrap" id="barWrap" data-in>
+      <div class="bar-cat" id="barCat"></div>
+      <div class="bar" id="bar"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+    <div class="pct" id="barPct" data-in>0%</div>
+    <button class="btn reveal" id="chkNext">Иә, бұл менмін 😌</button>
+  </section>
+
+  <!-- 3. Тест -->
+  <section class="screen" id="s-quiz">
+    <div class="row" data-in><span class="sub" id="quizSub" style="font-size:15px"></span><span class="pill" id="qStep">1/3</span></div>
+    <div class="quiz-cat" id="quizCat" data-in></div>
+    <h2 class="quiz-q" id="qText" data-in></h2>
+    <div class="opts" id="qOpts" data-in></div>
+  </section>
+
+  <!-- 4. Естеліктер -->
+  <section class="screen" id="s-mem">
+    <h2 data-in>Біздің естеліктер 📸</h2>
+    <p class="sub" id="memHint" data-in>Фотоны саусақпен лақтырып көр 👉</p>
+    <div class="stack" id="stack" data-in></div>
+    <div class="mem-count" id="memCount" data-in>0/6</div>
+    <button class="btn reveal" id="memNext">Әрі қарай →</button>
+  </section>
+
+  <!-- 5. Себептер -->
+  <section class="screen" id="s-reasons">
+    <h2 data-in>Сені неге жақсы көремін? 🤔</h2>
+    <p class="sub" id="rsHint" data-in>Бес себеп бар. Карточканы бас 👆</p>
+    <div class="grid" id="grid" data-in></div>
+    <button class="btn reveal" id="rsNext">Әрі қарай →</button>
+  </section>
+
+  <!-- 6. Ойын -->
+  <section class="screen" id="s-game">
+    <div class="row" data-in><h2>Жүрекшелерді жина 💗</h2><span class="pill" id="gCount">0/10</span></div>
+    <p class="sub" id="gHint" data-in>Ұстап ал да, себетке лақтыр 🧺</p>
+    <div class="game" id="game" data-in><canvas id="gCanvas"></canvas><div class="game-fx" id="gFx"></div></div>
+    <button class="btn reveal" id="gNext">Әрі қарай →</button>
+  </section>
+
+  <!-- 7. Сырлы сурет -->
+  <section class="screen" id="s-secret">
+    <h2 data-in>Сырлы сурет 🤫</h2>
+    <p class="sub" id="scHint" data-in>Бетін саусақпен өшіріп көр</p>
+    <div class="scratch" id="scratch" data-in><div class="sc-photo" id="scPhoto"></div><canvas id="scCanvas"></canvas></div>
+    <p class="sc-cap" id="scCap"></p>
+    <button class="btn reveal" id="scNext">Әрі қарай →</button>
+  </section>
+
+  <!-- 8. Свидание -->
+  <section class="screen" id="s-date">
+    <div class="quiz-cat" id="dateCat" data-in></div>
+    <h2 class="big-q" id="dateQ" data-in></h2>
+    <p class="sub" id="dateSub" data-in>Ойланып жауап бер 😌</p>
+    <div class="date-area" id="dateArea" data-in>
+      <button class="btn" id="yesBtn">Иә 💗</button>
+      <button class="btn" id="noBtn">Жоқ</button>
+    </div>
+  </section>
+
+  <!-- 9. Финал -->
+  <section class="screen" id="s-final">
+    <canvas id="fCanvas"></canvas>
+    <div class="final-content">
+      <div class="f-space"></div>
+      <div class="f-cat" id="fCat"></div>
+      <div class="letter" id="fLetter"><span id="fText"></span><span class="caret" id="caret"></span></div>
+      <button class="btn reveal" id="againBtn">Тағы бір көремін 🔁</button>
+    </div>
+  </section>
+
+  <canvas id="confetti"></canvas>
+  <div id="tap"></div>
+  <div id="flash"></div>
+  <div id="iris"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+  <button class="music" id="musicBtn" hidden aria-label="Музыканы өшіру / қосу">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#b3173f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#ffd9e3"/>
+      <g class="waves"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g>
+      <g class="slash"><path d="M16 9l5 6M21 9l-5 6"/></g>
+    </svg>
+  </button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script>
+/* =====================================================================
+   CONFIG — барлық мәтін мен фото осында. "АУЫСТЫР" деген жерлерді өзгерт.
+   ===================================================================== */
+const CONFIG = {
+  name: 'Дилека',
+  finalTitle: 'БОТАКАН',   // финалда жұлдыздардан құралатын жазу
+
+  // Тест: 3 сұрақ. correct — дұрыс жауаптың реті (0-ден басталады). Бірнеше дұрыс болса: [0, 2]
+  // АУЫСТЫР: сұрақтар мен жауаптар уақытша
+  quiz: [
+    { q: 'Әлемдегі ең сүйкімді адам кім?',
+      options: ['Бір атақты актриса', 'Көршінің мысығы', 'Дилека, әрине 💁‍♀️'],
+      correct: 2,
+      ok: 'Дұрыс! Айнаға қарасаң, дәлелі бар 😌',
+      wrong: 'Не?! Мысық өкпеледі 😾 Қайта ойлан' },
+    { q: 'Мен сені қаншалықты жақсы көремін?',
+      options: ['Сәл-пәл', 'Аспанға дейін', 'Санап болмайды'],
+      correct: 2,
+      ok: 'Міне! Калькулятор да санай алмады 🤯',
+      wrong: 'Аз айттың 😤 Одан да көп!' },
+    { q: 'Ұрсысып қалсақ, кім бірінші татуласады?',
+      options: ['Мен', 'Сен, әрине 🙃', 'Мысық бізді татуластырады'],
+      correct: 1,
+      ok: 'Иә, мен. Шыдай алмаймын ғой 😅',
+      wrong: 'Хм, нақ олай емес 😏 Тағы ойлан' },
+  ],
+
+  // 5 себеп (қаласаң өзгерт)
+  reasons: [
+    'Күлгенде бөлме жарқырап кетеді. Шын айтам, жарыққа төлейтін ақшаны үнемдеймін 💡',
+    'Менің ең түсініксіз әзілдеріме де күлесің. Бұл махаббат емес пе 😅',
+    'Сенімен үндемей отырудың өзі ыңғайлы',
+    'Ашуланғанда да сүйкімдісің, сондықтан ұрсыса алмаймын 😤💗',
+    'Сен сенсің. Басқа себептің керегі жоқ ✨',
+  ],
+
+  // Фотолар мен жазулары. АУЫСТЫР: жазулар уақытша
+  photos: [
+    { src: 'photos/1.jpg', caption: '4.12.25. Осы кеш есіңде ме? 🥹' },                 // АУЫСТЫР
+    // pos — фотоның қай жері көрінеді ("50% 25%" = жоғарырақ)
+    { src: 'photos/2.jpg', caption: 'Ренжіп отырсаң да сүйкімдісің, бұл әділетсіз 😤💗', pos: '50% 22%' }, // АУЫСТЫР
+    { src: 'photos/3.jpg', caption: 'Осы күлкің үшін бәріне дайынмын ☺️' },        // АУЫСТЫР
+    { src: 'photos/4.jpg', caption: 'Әлем тоқтап қалған сәт 🫶' },      // АУЫСТЫР
+    { src: 'photos/5.jpg', caption: 'Біздің дипломшы 🎓 Сенімен қатты мақтанам' },      // АУЫСТЫР
+    // legendary: true — құлыптаулы "легендарлы карточка", taps рет басқанда ашылады
+    { src: 'photos/6.jpg', caption: 'Легендарлы сүйіс. Қайталайық па? 😏💋', legendary: true, taps: 5 }, // АУЫСТЫР: жазуы
+  ],
+
+  // Сырлы фото
+  secret: { src: 'photos/secret.jpg', caption: 'Осыған қарап отырып жүрегім тоқтап қалды. Ешкімге көрсетпе 🤫' }, // АУЫСТЫР: жазуы
+
+  dateQuestion: 'Мені жақсы көресің бе?',
+  noTexts: ['Ей, қайда басып жатырсың? 😳', 'Тағы бір ойланшы…', 'Мысық жылап жатыр 😿', 'Саусағың адасып кетті ғой 😏', 'Жарайды, енді басқа таңдау жоқ 🙃'],
+
+  // Соңғы хат. АУЫСТЫР: бұл уақытша мәтін, өз хатыңды жаз
+  letter:
+`Жүрекшем,
+
+Осыны жасап отырып жымия бердім, себебі ойымда үнемі сен болдың 😄
+
+Сенімен бәрі басқаша: әдемірек, күлкілірек, жылырақ. Ұрсыссақ та, үндемей отырсақ та, бәрібір сенімен жақсы.
+
+Жай ғана барсың ғой, соған рахмет.
+
+Сені қатты жақсы көрем 💗`,
+
+  music: { src: 'music.mp3', volume: 0.1 },  // дауысы: 0 — 1 аралығы
+};
+
+/* =====================================================================
+   Көмекшілер
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const HEART_D = 'M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z';
+const heartSVG = (fill = '#ff6f91') => `<svg viewBox="0 0 24 24" width="100%" height="100%"><path fill="${fill}" d="${HEART_D}"/></svg>`;
+const PALETTE = ['#ff8fb0', '#b3173f', '#cdbdf6', '#ffb8cb', '#ff6f91', '#fff1c9'];
+const N = CONFIG.name;
+
+let timers = [];
+let cur = null, busy = false;
+function wait(ms, fn) { const id = setTimeout(() => { timers = timers.filter(t => t !== id); fn(); }, ms); timers.push(id); return id; }
+function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+function show(el, d = 0) { gsap.fromTo(el, { autoAlpha: 0, y: RM ? 0 : 18 }, { autoAlpha: 1, y: 0, duration: .45, delay: d, ease: 'back.out(1.7)' }); }
+function hide(el) { gsap.killTweensOf(el); gsap.set(el, { autoAlpha: 0 }); }
+const vibrate = p => { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p); } catch (e) {} };
+gsap.config({ nullTargetWarn: false });
+
+/* ---------- конфетти ---------- */
+let fire = null, HEART_SHAPE = null;
+if (window.confetti) {
+  fire = confetti.create($('#confetti'), { resize: true, useWorker: true });
+  try { HEART_SHAPE = confetti.shapeFromPath({ path: 'M167 72c19,-38 37,-56 75,-56 42,0 76,33 76,75 0,76 -76,151 -151,227 -76,-76 -151,-151 -151,-227 0,-42 33,-75 75,-75 38,0 57,18 76,56z' }); } catch (e) {}
+}
+function originOf(el) {
+  const a = app.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: (r.left + r.width / 2 - a.left) / a.width, y: (r.top + r.height / 2 - a.top) / a.height };
+}
+function boom(o = {}) {
+  if (!fire) return;
+  const base = { particleCount: RM ? 20 : 70, spread: 75, startVelocity: 36, ticks: 200, colors: PALETTE, origin: { x: .5, y: .5 } };
+  fire(Object.assign({}, base, o));
+  if (HEART_SHAPE) fire(Object.assign({}, base, o, { particleCount: Math.round((o.particleCount || base.particleCount) * .45), shapes: [HEART_SHAPE], scalar: 2 }));
+}
+function heartBurst(el, n) { boom({ origin: originOf(el), particleCount: n || (RM ? 20 : 60), spread: 100, startVelocity: 32 }); }
+
+/* ---------- басқан жерден жүрекшелер ---------- */
+const tapLayer = $('#tap');
+let tapCount = 0;
+const lastTap = { x: 0, y: 0 };
+function spawnHearts(x, y, n) {
+  const a = app.getBoundingClientRect();
+  for (let i = 0; i < n; i++) {
+    if (tapCount > 40) break;
+    const h = document.createElement('span');
+    h.className = 'th';
+    const s = rand(12, 24);
+    h.style.width = h.style.height = s + 'px';
+    h.innerHTML = heartSVG(pick(PALETTE));
+    tapLayer.appendChild(h); tapCount++;
+    const x0 = x - a.left - s / 2, y0 = y - a.top - s / 2, dx = rand(-55, 55), dy = rand(-110, -40), r = rand(-40, 40);
+    const anim = h.animate([
+      { transform: `translate(${x0}px,${y0}px) scale(.3)`, opacity: 1 },
+      { transform: `translate(${x0 + dx * .6}px,${y0 + dy * .6}px) scale(1) rotate(${r / 2}deg)`, opacity: 1, offset: .55 },
+      { transform: `translate(${x0 + dx}px,${y0 + dy}px) scale(.8) rotate(${r}deg)`, opacity: 0 },
+    ], { duration: rand(800, 1300), easing: 'cubic-bezier(.2,.7,.3,1)' });
+    anim.onfinish = () => { h.remove(); tapCount--; };
+  }
+}
+app.addEventListener('pointerdown', e => {
+  lastTap.x = e.clientX; lastTap.y = e.clientY;
+  startMusic(); SFX.unlock();
+  if (e.target.closest('canvas')) return;
+  spawnHearts(e.clientX, e.clientY, RM ? 2 : 5); SFX.pop();
+}, true);
+
+/* ---------- музыка ---------- */
+const musicBtn = $('#musicBtn');
+let audio = null, musicStarted = false, musicOn = true;
+try {
+  audio = new Audio();
+  audio.loop = true; audio.preload = 'auto'; audio.volume = 0;
+  audio.addEventListener('canplay', () => { musicBtn.hidden = false; }, { once: true });
+  audio.addEventListener('error', () => { musicBtn.hidden = true; audio = null; });
+  audio.src = CONFIG.music.src;
+} catch (e) { audio = null; }
+function fadeTo(v, d = 1.6) { if (audio) gsap.to(audio, { volume: v, duration: d, ease: 'none' }); }
+function startMusic() {
+  if (musicStarted || !audio) return;
+  musicStarted = true;
+  const p = audio.play();
+  if (p && p.then) p.then(() => { musicBtn.hidden = false; fadeTo(CONFIG.music.volume, 2.5); }).catch(() => { musicStarted = false; });
+}
+musicBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  if (!audio) return;
+  musicOn = !musicOn;
+  musicBtn.classList.toggle('off', !musicOn);
+  if (musicOn) { audio.play().catch(() => {}); fadeTo(CONFIG.music.volume, .8); }
+  else { gsap.to(audio, { volume: 0, duration: .4, onComplete: () => audio && audio.pause() }); }
+});
+document.addEventListener('visibilitychange', () => {
+  if (!audio || !musicStarted || !musicOn) return;
+  if (document.hidden) audio.pause(); else audio.play().catch(() => {});
+});
+
+/* =====================================================================
+   Томпақ мысық
+   ===================================================================== */
+/* ---------- кішкентай дыбыстар (файлсыз, WebAudio) ----------
+   Музыка батырмасы өшірілсе, бұлар да өшеді. Жалпы дауысы: SFX_VOL */
+const SFX_VOL = 0.25;
+let stopRise = () => {};
+const SFX = (() => {
+  let ac = null, master = null, noiseBuf = null;
+  const on = () => musicOn && !document.hidden;
+  function ctx() {
+    if (!ac) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ac = new C();
+      master = ac.createGain(); master.gain.value = SFX_VOL; master.connect(ac.destination);
+      noiseBuf = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state === 'suspended') ac.resume().catch(() => {});
+    return ac;
+  }
+  function tone({ f = 600, f2, type = 'sine', dur = .15, vol = .15, delay = 0, attack = .006 }) {
+    const c = ac; if (!c || !on()) return;
+    const t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .03);
+    return { o, g };
+  }
+  function noise({ dur = .25, vol = .12, f = 900, f2 = 2400, q = 1.2, delay = 0 }) {
+    const c = ac; if (!c || !on()) return;
+    const t = c.currentTime + delay, s = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = noiseBuf; bp.type = 'bandpass'; bp.Q.value = q;
+    bp.frequency.setValueAtTime(f, t); bp.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + dur * .3); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(bp); bp.connect(g); g.connect(master); s.start(t); s.stop(t + dur + .03);
+  }
+  const notes = (arr, step = .08, o = {}) => arr.forEach((f, i) => tone(Object.assign({ f, dur: .45, vol: .12, delay: i * step, type: 'triangle' }, o)));
+  return {
+    unlock: ctx,
+    pop() { tone({ f: rand(650, 900), f2: rand(1300, 1700), dur: .08, vol: .07 }); },
+    tick(i = 0) { tone({ f: 1500 + i * 120, dur: .035, vol: .035, type: 'triangle' }); },
+    whoosh() { noise({ dur: .35, vol: .1, f: 500, f2: 2600 }); },
+    swish() { noise({ dur: .22, vol: .09, f: 1800, f2: 600, q: .9 }); },
+    flip() { noise({ dur: .14, vol: .07, f: 2500, f2: 1200 }); tone({ f: 520, f2: 780, dur: .12, vol: .06, delay: .05 }); },
+    meow() { const r = tone({ f: 620, dur: .38, vol: .07, type: 'triangle' }); if (r) { const t = ac.currentTime; r.o.frequency.exponentialRampToValueAtTime(980, t + .12); r.o.frequency.exponentialRampToValueAtTime(560, t + .36); } },
+    boing() { tone({ f: 180, f2: 520, dur: .18, vol: .09, type: 'triangle' }); tone({ f: 520, f2: 260, dur: .16, vol: .05, delay: .16, type: 'triangle' }); },
+    bonk() { tone({ f: 240, f2: 110, dur: .28, vol: .1, type: 'triangle' }); tone({ f: 180, f2: 90, dur: .25, vol: .06, delay: .12, type: 'triangle' }); },
+    ding() { notes([988, 1319], .09, { dur: .5 }); },
+    chime() { notes([1047, 1319, 1568, 2093], .075, { dur: .7, vol: .1, type: 'sine' }); },
+    sparkle(n = 6) { for (let i = 0; i < n; i++) tone({ f: rand(1800, 3200), dur: .18, vol: .035, delay: i * .06 + rand(0, .03) }); },
+    collect(k) { const f = 523 * Math.pow(2, k / 12); tone({ f, f2: f * 1.5, dur: .12, vol: .09 }); tone({ f: f * 2, dur: .2, vol: .04, delay: .06 }); },
+    fanfare() { notes([784, 988, 1175, 1568], .1, { dur: .6, vol: .1 }); notes([1568, 1976, 2349], 0, { dur: 1.1, vol: .05, delay: .45, type: 'sine' }); this.sparkle(8); },
+    rise() {
+      const c = ac; if (!c || !on()) return () => {};
+      const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(880, t + 2);
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.05, t + .15);
+      o.connect(g); g.connect(master); o.start(t);
+      return () => { const n = c.currentTime; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.exponentialRampToValueAtTime(.0001, n + .12); o.stop(n + .15); };
+    },
+  };
+})();
+
+const INK = '#4a2f3d', FUR = '#ffe0cf';
+const CAT_SVG = `<svg viewBox="0 0 140 132" aria-hidden="true">
+<g class="tail"><path d="M112 104 C138 100 141 70 124 60" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M112 104 C138 100 141 70 124 60" fill="none" stroke="${FUR}" stroke-width="6.5" stroke-linecap="round"/></g>
+<path d="M28 58 L24 16 Q25 8 33 12 L62 36 Z" fill="${FUR}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M33 46 L31 22 L50 37 Z" fill="#ffb3c6"/>
+<path d="M112 58 L116 16 Q115 8 107 12 L78 36 Z" fill="${FUR}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M107 46 L109 22 L90 37 Z" fill="#ffb3c6"/>
+<ellipse cx="70" cy="80" rx="54" ry="46" fill="${FUR}" stroke="${INK}" stroke-width="4"/>
+<path d="M61 41 Q70 35 79 41 M64 49 Q70 45 76 49" stroke="#f2b59c" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<ellipse cx="70" cy="107" rx="28" ry="14" fill="#fff4ec"/>
+<ellipse cx="37" cy="89" rx="9" ry="6" fill="#ffadc2" opacity=".85"/>
+<ellipse cx="103" cy="89" rx="9" ry="6" fill="#ffadc2" opacity=".85"/>
+<g class="e-norm"><g class="blink">
+  <ellipse cx="50" cy="72" rx="11" ry="12" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  <ellipse cx="90" cy="72" rx="11" ry="12" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  <g class="pupils"><circle cx="50" cy="73" r="6.5" fill="#3a2430"/><circle cx="90" cy="73" r="6.5" fill="#3a2430"/><circle cx="52.6" cy="70" r="2.2" fill="#fff"/><circle cx="92.6" cy="70" r="2.2" fill="#fff"/></g>
+</g></g>
+<g class="e-happy"><path d="M40 75 Q50 62 60 75 M80 75 Q90 62 100 75" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/></g>
+<g class="brows"><path d="M38 55 L58 61 M102 55 L82 61" stroke="${INK}" stroke-width="4" stroke-linecap="round"/></g>
+<path class="tear" d="M41 84 Q36 93 41 96 Q46 93 41 84 Z" fill="#9fd3ff"/>
+<path d="M65 84 L75 84 L70 89 Z" fill="#ff8fab" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+<path class="m-norm" d="M61 91 Q65.5 96 70 91 Q74.5 96 79 91" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+<path class="m-happy" d="M60 90 Q70 107 80 90 Z" fill="#b3173f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+<path class="m-sad" d="M61 99 Q70 91 79 99" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 84 L8 81 M22 90 L9 93 M118 84 L132 81 M118 90 L131 93" stroke="${INK}" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<ellipse cx="50" cy="124" rx="13" ry="7" fill="${FUR}" stroke="${INK}" stroke-width="3.5"/>
+<ellipse cx="90" cy="124" rx="13" ry="7" fill="${FUR}" stroke="${INK}" stroke-width="3.5"/>
+</svg>`;
+const TAP_LINES = ['Мияу 💗', 'Тиме, ұяламын 🙈', 'Тағы бас!', 'Мырр… 😽', 'Қытықтама 😹'];
+const cats = [];
+function makeCat(host, opts = {}) {
+  const wrap = document.createElement('div');
+  wrap.className = 'cat' + (opts.bubbleLeft ? ' bubble-l' : '');
+  wrap.innerHTML = `<div class="bubble"></div><div class="cat-b">${CAT_SVG}</div>`;
+  host.appendChild(wrap);
+  const c = { wrap, body: wrap.querySelector('.cat-b'), pupils: wrap.querySelector('.pupils'), bubble: wrap.querySelector('.bubble'), screen: host.closest('.screen') };
+  let mt, bt;
+  c.mood = (m, ms) => {
+    clearTimeout(mt);
+    wrap.classList.remove('happy', 'sad');
+    if (m) wrap.classList.add(m);
+    if (m && ms) mt = setTimeout(() => wrap.classList.remove(m), ms);
+  };
+  c.say = (t, ms = 2200) => {
+    clearTimeout(bt);
+    c.bubble.textContent = t;
+    c.bubble.classList.add('show');
+    if (ms) bt = setTimeout(() => c.bubble.classList.remove('show'), ms);
+  };
+  c.hush = () => { clearTimeout(bt); c.bubble.classList.remove('show'); };
+  c.squish = () => {
+    if (RM) return;
+    gsap.killTweensOf(c.body);
+    gsap.timeline()
+      .to(c.body, { scaleY: .7, scaleX: 1.2, y: 0, duration: .11, ease: 'power2.out', transformOrigin: '50% 100%' })
+      .to(c.body, { scaleY: 1.1, scaleX: .92, y: -28, duration: .22, ease: 'power2.out' })
+      .to(c.body, { scaleY: 1, scaleX: 1, y: 0, duration: .55, ease: 'bounce.out' });
+  };
+  if (opts.tap !== false) wrap.addEventListener('pointerdown', () => {
+    c.squish();
+    if (!wrap.classList.contains('sad')) c.mood('happy', 1100);
+    if (Math.random() < .55) c.say(pick(TAP_LINES), 1300);
+    vibrate(10); SFX.meow();
+  });
+  cats.push(c);
+  return c;
+}
+/* көздер саусақтың артынан қарайды */
+const ptr = { x: innerWidth / 2, y: innerHeight / 2, t: 0, dirty: true };
+let idleNext = 0;
+['pointermove', 'pointerdown'].forEach(t => addEventListener(t, e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now(); ptr.dirty = true; }, { passive: true }));
+(function eyeLoop(now) {
+  requestAnimationFrame(eyeLoop);
+  if (document.hidden || !cur) return;
+  if (now - ptr.t > 3500 && now > idleNext) {
+    const a = app.getBoundingClientRect();
+    ptr.x = a.left + rand(0, a.width); ptr.y = a.top + rand(0, a.height);
+    idleNext = now + rand(1400, 3200); ptr.dirty = true;
+  }
+  if (!ptr.dirty) return;
+  ptr.dirty = false;
+  for (const c of cats) {
+    if (c.screen !== cur.el) continue;
+    const r = c.body.getBoundingClientRect();
+    if (!r.width) continue;
+    const dx = ptr.x - (r.left + r.width * .5), dy = ptr.y - (r.top + r.height * .55), d = Math.hypot(dx, dy) || 1, m = Math.min(d / 90, 1) * 3.8;
+    c.pupils.setAttribute('transform', `translate(${(dx / d * m).toFixed(2)} ${(dy / d * m).toFixed(2)})`);
+  }
+})(0);
+
+/* =====================================================================
+   Экран ауыстыру (кинодағыдай)
+   ===================================================================== */
+// cur, busy жоғарыда
+const iris = $('#iris'), irisHeart = iris.querySelector('svg');
+function animIn(el) {
+  const items = el.querySelectorAll('[data-in]');
+  if (!items.length) return;
+  gsap.fromTo(items, { autoAlpha: 0, y: RM ? 0 : 30 }, { autoAlpha: 1, y: 0, duration: RM ? .3 : .65, stagger: RM ? 0 : .08, ease: 'back.out(1.5)', delay: RM ? 0 : .3 });
+}
+function go(id) {
+  const next = SCREENS[id];
+  if (busy || !next || next === cur) return;
+  busy = true;
+  const swap = () => {
+    clearTimers();
+    if (cur) { cur.leave && cur.leave(); cur.el.classList.remove('active'); gsap.set(cur.el, { clearProps: 'all' }); }
+    cur = next;
+    next.el.classList.add('active');
+    next.enter && next.enter();
+    animIn(next.el);
+    ptr.dirty = true;
+  };
+  if (!cur || RM) {
+    const tl = gsap.timeline({ onComplete: () => { busy = false; } });
+    if (cur) tl.to(cur.el, { autoAlpha: 0, duration: .25 });
+    tl.add(swap).fromTo(next.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: .35 });
+    return;
+  }
+  const a = app.getBoundingClientRect();
+  const x = Math.max(0, Math.min(a.width, lastTap.x - a.left)) || a.width / 2;
+  const y = Math.max(0, Math.min(a.height, lastTap.y - a.top)) || a.height / 2;
+  const R = Math.hypot(a.width, a.height) * 1.05, cx = a.width / 2, cy = a.height / 2;
+  iris.style.display = 'block'; SFX.whoosh();
+  gsap.timeline({ onComplete: () => { busy = false; iris.style.display = 'none'; } })
+    .fromTo(iris, { clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)`, duration: .55, ease: 'power3.in' }, 0)
+    .to(cur.el, { scale: .9, autoAlpha: .3, duration: .55, ease: 'power3.in' }, 0)
+    .fromTo(irisHeart, { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: .45, ease: 'back.out(2.2)' }, .35)
+    .set(iris, { clipPath: `circle(${R}px at ${cx}px ${cy}px)` })
+    .add(swap)
+    .to(irisHeart, { scale: 1.25, duration: .16, yoyo: true, repeat: 1, ease: 'power1.inOut' })
+    .to(iris, { clipPath: `circle(0px at ${cx}px ${cy}px)`, duration: .6, ease: 'power3.inOut' })
+    .to(irisHeart, { scale: 0, duration: .4, ease: 'power2.in' }, '<.15');
+}
+
+/* =====================================================================
+   1. Конверт
+   ===================================================================== */
+const S_env = (() => {
+  const el = $('#s-env'), env = $('#env'), flap = $('#flap'), seal = $('#seal'), letter = $('#letter'),
+    hold = $('#holdBtn'), fill = $('#holdFill'), hint = $('#envHint'), goBtn = $('#envGo');
+  $('#envTo').textContent = 'Кімге: ' + N;
+  $('#letterHi').textContent = `Сәлем, ${N}! 👋`;
+  const cat = makeCat($('#envCat'), { bubbleLeft: true });
+  const st = { p: 0 };
+  let tw = null, opened = false, holding = false;
+  const upd = () => {
+    fill.style.transform = `scaleX(${st.p})`;
+    if (!RM) gsap.set(env, { rotation: Math.sin(performance.now() / 32) * st.p * 3.2, scale: 1 + st.p * .05 });
+  };
+  function down(e) {
+    if (opened || holding) return;
+    e.preventDefault();
+    if (e.pointerId !== undefined) try { hold.setPointerCapture(e.pointerId); } catch (_) {}
+    holding = true;
+    hold.classList.add('holding');
+    hint.textContent = 'Тағы кішкене… 🤏';
+    cat.mood('happy');
+    tw && tw.kill();
+    stopRise(); stopRise = SFX.rise();
+    tw = gsap.to(st, { p: 1, duration: 2 * (1 - st.p), ease: 'none', onUpdate: () => { upd(); if (st.p > .6) hint.textContent = 'Міне-міне, ашылып жатыр… 😳'; }, onComplete: open });
+  }
+  function up() {
+    if (!holding || opened) return;
+    holding = false;
+    hold.classList.remove('holding');
+    tw && tw.kill();
+    if (st.p < 1) {
+      hint.textContent = 'Ей, ерте жібердің ғой 😅 Тағы басып тұр';
+      cat.mood('sad', 1200);
+      stopRise(); SFX.bonk();
+      tw = gsap.to(st, { p: 0, duration: .35, onUpdate: upd });
+    }
+  }
+  hold.addEventListener('pointerdown', down);
+  hold.addEventListener('pointerup', up);
+  hold.addEventListener('pointercancel', up);
+  hold.addEventListener('contextmenu', e => e.preventDefault());
+  hold.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); });
+  hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
+  function open() {
+    opened = true; holding = false;
+    hold.classList.remove('holding');
+    vibrate(40);
+    gsap.set(env, { rotation: 0, scale: 1 });
+    hint.textContent = 'Ішінде саған бірдеңе бар 👀'; stopRise(); SFX.chime(); SFX.whoosh();
+    cat.mood('happy'); cat.squish();
+    gsap.timeline()
+      .to(hold, { autoAlpha: 0, scale: .85, duration: .25 })
+      .to(seal, { scale: 1.35, duration: .14 }, 0)
+      .to(seal, { scale: 0, autoAlpha: 0, duration: .2 })
+      .to(flap, { rotationX: 180, duration: RM ? .01 : .6, ease: 'power2.inOut', onUpdate() { if (this.progress() > .5) flap.style.zIndex = 1; } })
+      .add(() => heartBurst(env, RM ? 20 : 80), '-=.1')
+      .to(letter, { yPercent: -52, duration: RM ? .01 : .85, ease: 'back.out(1.4)' }, '-=.15')
+      .add(() => { goBtn.style.pointerEvents = 'auto'; show(goBtn); });
+  }
+  goBtn.addEventListener('click', () => go('check'));
+  return {
+    el,
+    enter() {
+      opened = false; holding = false; st.p = 0; tw && tw.kill();
+      fill.style.transform = 'scaleX(0)';
+      gsap.set(env, { rotation: 0, scale: 1 });
+      gsap.set(flap, { rotationX: 0 }); flap.style.zIndex = 4;
+      gsap.set(seal, { scale: 1, autoAlpha: 1 });
+      gsap.set(letter, { yPercent: 0 });
+      gsap.set(hold, { autoAlpha: 1, scale: 1 });
+      hide(goBtn); goBtn.style.pointerEvents = 'none';
+      hint.textContent = 'Ашу үшін батырманы басып тұр 👇';
+      cat.mood(null);
+      wait(1600, () => cat.say('Ішінде не бар екен? 👀', 2200));
+    },
+    leave() { tw && tw.kill(); },
+  };
+})();
+
+/* =====================================================================
+   2. Сен шынымен Дилекасың ба?
+   ===================================================================== */
+const S_check = (() => {
+  const el = $('#s-check'), bar = $('#bar'), fill = $('#barFill'), pct = $('#barPct'), txt = $('#chkText'), btn = $('#chkNext');
+  // ескерту: "Дилекасың" = аты + "сың". Басқа есім болса, осы жолды түзе
+  $('#chkTitle').textContent = `Тұра тұр, сен шынымен ${N}сың ба…`;
+  const cat = makeCat($('#barCat'), { bubbleLeft: true });
+  const st = { p: 0 };
+  let tl = null, catOn = false;
+  const CW = 76;
+  const say = t => { txt.textContent = t; if (!RM) gsap.fromTo(txt, { y: 8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .3 }); };
+  const catX = p => bar.clientWidth * p / 100 - CW * .86;
+  function render() {
+    fill.style.width = st.p + '%';
+    pct.textContent = Math.floor(st.p) + '%';
+    if (catOn) gsap.set(cat.wrap, { x: catX(st.p) });
+  }
+  btn.addEventListener('click', () => go('quiz'));
+  return {
+    el,
+    enter() {
+      st.p = 0; catOn = false; render();
+      bar.classList.remove('stuck');
+      gsap.set(cat.wrap, { x: -140, autoAlpha: 0 });
+      cat.mood(null); cat.hush();
+      hide(btn);
+      txt.textContent = 'Қазір тексеріп көрем 🔍';
+      tl = gsap.timeline({ delay: 1 })
+        .add(() => say('Күлкіңді сканерлеп жатырмын… 😁'))
+        .to(st, { p: 57, duration: 1.7, ease: 'power1.inOut', onUpdate: render })
+        .add(() => say('Сүйкімділік деңгейі шкаладан асып кетті 📈'))
+        .to(st, { p: 99, duration: 1.5, ease: 'power2.out', onUpdate: render })
+        .add(() => { say('Ой… 99%-да қатып қалды 🙄'); bar.classList.add('stuck'); SFX.bonk(); })
+        .to(bar, { x: 4, duration: .05, repeat: 7, yoyo: true, ease: 'none' }, '+=.3')
+        .set(bar, { x: 0 })
+        .set(cat.wrap, { autoAlpha: 1 }, '+=.7')
+        .to(cat.wrap, { x: () => catX(99), duration: RM ? .01 : 1.1, ease: 'power2.out' })
+        .add(() => { cat.say('Тоқта, қазір итеріп жіберем! 💪', 1900); say('Мысық көмекке келді 🐱'); })
+        .to(cat.body, { rotation: 14, duration: .16, yoyo: true, repeat: 5, ease: 'power1.inOut', transformOrigin: '50% 100%', onStart: () => SFX.boing() }, '+=.5')
+        .add(() => { catOn = true; })
+        .to(st, { p: 100, duration: .45, ease: 'back.out(3)', onUpdate: render })
+        .add(() => {
+          bar.classList.remove('stuck');
+          say(`Дайын! 100% ${N} ✨`);
+          cat.mood('happy', 3000); cat.squish(); cat.say('Мен жасадым! 😼', 1800);
+          heartBurst(pct, RM ? 15 : 45);
+          vibrate(30); SFX.chime();
+        })
+        .add(() => show(btn), '+=.4');
+    },
+    leave() { tl && tl.kill(); },
+  };
+})();
+
+/* =====================================================================
+   3. Дилека тесті
+   ===================================================================== */
+const S_quiz = (() => {
+  const el = $('#s-quiz'), step = $('#qStep'), qText = $('#qText'), opts = $('#qOpts'), flash = $('#flash');
+  $('#quizSub').textContent = `Нағыз ${N} бәрін біледі 😏`;
+  const cat = makeCat($('#quizCat'));
+  const Q = CONFIG.quiz;
+  let qi = 0, locked = false;
+  function render(anim) {
+    const q = Q[qi];
+    step.textContent = `${qi + 1}/${Q.length}`;
+    qText.textContent = q.q;
+    opts.innerHTML = '';
+    q.options.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt'; b.textContent = o;
+      b.addEventListener('click', () => choose(i, b));
+      opts.appendChild(b);
+    });
+    if (anim) gsap.fromTo([qText, ...opts.children], { autoAlpha: 0, y: RM ? 0 : 18 }, { autoAlpha: 1, y: 0, duration: .45, stagger: .07, ease: 'back.out(1.6)' });
+    locked = false;
+  }
+  function shake() {
+    flash.animate([{ opacity: 0 }, { opacity: .28 }, { opacity: 0 }], { duration: 420 });
+    if (RM) return;
+    gsap.fromTo(el, { x: 0 }, { x: 13, duration: .05, repeat: 7, yoyo: true, ease: 'none', onComplete: () => gsap.set(el, { x: 0 }) });
+  }
+  function choose(i, b) {
+    if (locked || b.disabled) return;
+    const q = Q[qi];
+    const ok = [].concat(q.correct).includes(i);
+    if (ok) {
+      locked = true;
+      b.classList.add('right');
+      cat.mood('happy', 1600); cat.squish(); cat.say(q.ok, 1700);
+      heartBurst(b, RM ? 15 : 45); vibrate(25); SFX.ding();
+      wait(1600, next);
+    } else {
+      b.classList.add('wrong'); b.disabled = true;
+      cat.mood('sad', 2000); cat.say(q.wrong || 'Қате 😾 Қайта таңда', 2100);
+      shake(); vibrate([40, 50, 40]); SFX.bonk();
+    }
+  }
+  function next() {
+    qi++;
+    if (qi >= Q.length) {
+      step.textContent = '✓';
+      cat.mood('happy'); cat.squish(); cat.say(`${N} екенің расталды ✅`, 2400);
+      gsap.to(opts.children, { autoAlpha: 0, y: -10, stagger: .05, duration: .25 });
+      qText.textContent = 'Тамаша, бәрі дұрыс! 🎉';
+      boom({ origin: { x: .5, y: .45 }, particleCount: RM ? 25 : 90, spread: 110 }); SFX.fanfare();
+      wait(2300, () => go('mem'));
+      return;
+    }
+    gsap.to([qText, ...opts.children], { autoAlpha: 0, y: RM ? 0 : -12, duration: .25, stagger: .03, onComplete: () => render(true) });
+  }
+  return {
+    el,
+    enter() { qi = 0; cat.mood(null); render(false); wait(900, () => cat.say('Ал, көрейік 🧐', 1800)); },
+    leave() { gsap.set(el, { x: 0 }); },
+  };
+})();
+
+/* ---------- фото жүктеу (жүктелмесе, заглушка) ---------- */
+function placeholder(title, src) {
+  return `<div class="ph">${heartSVG('#ff8fb0')}<b>${title}</b><small>${src}</small></div>`;
+}
+function loadInto(box, src, title) {
+  box.innerHTML = placeholder('Жүктеліп жатыр…', src);
+  const img = new Image();
+  img.alt = ''; img.draggable = false; img.decoding = 'async';
+  img.onload = () => { box.innerHTML = ''; box.appendChild(img); };
+  img.onerror = () => { box.innerHTML = placeholder(title, src); };
+  img.src = src;
+}
+
+/* =====================================================================
+   4. Естеліктер: полароидтар
+   ===================================================================== */
+const S_mem = (() => {
+  const el = $('#s-mem'), stack = $('#stack'), count = $('#memCount'), hint = $('#memHint'), btn = $('#memNext');
+  const P = CONFIG.photos;
+  let cards = [], seen = new Set(), done = false;
+  const top = () => cards[cards.length - 1];
+  function makePol(p, i) {
+    const c = document.createElement('div');
+    c.className = 'pol';
+    c.innerHTML = '<div class="pol-ph"></div><div class="pol-cap"></div>';
+    const capEl = c.querySelector('.pol-cap');
+    capEl.textContent = p.caption;
+    if (p.pos) c.querySelector('.pol-ph').style.setProperty('--pos', p.pos);
+    loadInto(c.querySelector('.pol-ph'), p.src, `Фото ${i + 1} осында болады`);
+    c._i = i; c._rot = rand(-9, 9); c._fly = false;
+    if (p.legendary) {
+      const need = p.taps || 5;
+      c.classList.add('legend');
+      c._locked = true; c._taps = 0; c._need = need;
+      const cov = document.createElement('div');
+      cov.className = 'legend-cover';
+      cov.innerHTML = `<div class="lock">🔒</div><b>ЛЕГЕНДАРЛЫ<br>КАРТОЧКА</b><span>Ашу үшін ${need} рет бас</span><div class="taps">${'<i></i>'.repeat(need)}</div>`;
+      c.appendChild(cov);
+      capEl.textContent = '✨ ??? ✨';
+      c._cover = cov; c._cap = capEl; c._caption = p.caption;
+    }
+    bindDrag(c);
+    return c;
+  }
+  const TAP_MSG = ['Тағы {n} рет… 👀', 'Тағы {n}… қызық па? 😏', 'Жақындап қалдың! Тағы {n}', 'Соңғысы! 😳'];
+  function tapLegend(c) {
+    c._taps++;
+    vibrate(15);
+    const dots = c._cover.querySelectorAll('.taps i'); SFX.pop(); SFX.tick(c._taps * 2);
+    dots.forEach((d, k) => d.classList.toggle('on', k < c._taps));
+    const left = c._need - c._taps;
+    if (left > 0) {
+      c._cover.querySelector('span').textContent = left === 1 ? TAP_MSG[3] : TAP_MSG[Math.min(c._taps - 1, 2)].replace('{n}', left);
+      gsap.fromTo(c, { rotation: c._rot + (c._taps % 2 ? -6 : 6), scale: 1 + c._taps * .02 }, { rotation: c._rot, scale: 1, duration: .5, ease: 'elastic.out(1,.4)' });
+      gsap.fromTo(c._cover.querySelector('.lock'), { scale: 1.4, rotation: -15 }, { scale: 1, rotation: 0, duration: .4, ease: 'back.out(3)' });
+      return;
+    }
+    // ашылды!
+    c._locked = false;
+    hint.textContent = 'ЛЕГЕНДАРЛЫ КАРТОЧКА АШЫЛДЫ! 🏆';
+    vibrate([30, 40, 30, 40, 80]); SFX.fanfare();
+    c._cover.querySelector('.lock').textContent = '🔓';
+    gsap.timeline()
+      .to(c, { scale: 1.12, rotation: c._rot - 4, duration: .18, ease: 'power2.out' })
+      .to(c, { rotation: c._rot + 4, duration: .08, repeat: 3, yoyo: true })
+      .to(c._cover, { autoAlpha: 0, scale: 1.4, duration: RM ? .2 : .5, ease: 'power2.in' }, '-=.1')
+      .add(() => {
+        c._cap.textContent = c._caption;
+        heartBurst(c, RM ? 30 : 120);
+        boom({ origin: originOf(c), particleCount: RM ? 20 : 80, spread: 160, startVelocity: 45, colors: ['#f2c14e', '#fff1c9', '#ff8fb0', '#b3173f'] });
+      })
+      .to(c, { scale: 1, rotation: c._rot, duration: .8, ease: 'elastic.out(1,.4)' });
+  }
+  function bindDrag(c) {
+    let active = false, sx = 0, sy = 0, dx = 0, dy = 0, lx = 0, ly = 0, lt = 0, vx = 0, vy = 0;
+    c.addEventListener('pointerdown', e => {
+      if (c !== top() || c._fly) return;
+      e.preventDefault();
+      active = true;
+      try { c.setPointerCapture(e.pointerId); } catch (_) {}
+      sx = lx = e.clientX; sy = ly = e.clientY; lt = performance.now(); dx = dy = vx = vy = 0;
+      gsap.killTweensOf(c);
+      gsap.to(c, { scale: 1.04, duration: .15 });
+      c.classList.add('drag');
+    });
+    c.addEventListener('pointermove', e => {
+      if (!active) return;
+      const now = performance.now(), dt = Math.max(now - lt, 1);
+      vx = vx * .5 + (e.clientX - lx) / dt * .5; vy = vy * .5 + (e.clientY - ly) / dt * .5;
+      lx = e.clientX; ly = e.clientY; lt = now;
+      dx = e.clientX - sx; dy = e.clientY - sy;
+      gsap.set(c, { x: dx, y: dy, rotation: c._rot + dx * .08 });
+    });
+    const end = () => {
+      if (!active) return;
+      active = false;
+      c.classList.remove('drag');
+      const dist = Math.hypot(dx, dy), sp = Math.hypot(vx, vy);
+      if (c._locked) {
+        if (dist < 12) { tapLegend(c); return; }
+        hint.textContent = 'Алдымен ашып көр 😏 Басып-басып жібер';
+        gsap.to(c, { x: 0, y: 0, scale: 1, rotation: c._rot, duration: .7, ease: 'elastic.out(1,.5)' });
+        return;
+      }
+      if (dist > 90 || (sp > .6 && dist > 25)) fling(c, dx, dy, vx, vy);
+      else gsap.to(c, { x: 0, y: 0, scale: 1, rotation: c._rot, duration: .7, ease: 'elastic.out(1,.5)' });
+    };
+    c.addEventListener('pointerup', end);
+    c.addEventListener('pointercancel', end);
+  }
+  function fling(c, dx, dy, vx, vy) {
+    c._fly = true;
+    const ang = Math.atan2(dy + vy * 120, dx + vx * 120), D = Math.max(innerWidth, 600);
+    seen.add(c._i);
+    count.textContent = `${seen.size}/${P.length}`;
+    vibrate(12); SFX.swish();
+    gsap.timeline()
+      .to(c, { x: Math.cos(ang) * D, y: Math.sin(ang) * D, rotation: c._rot + (dx > 0 ? 45 : -45), duration: .42, ease: 'power2.in' })
+      .add(() => {
+        cards.splice(cards.indexOf(c), 1); cards.unshift(c);
+        cards.forEach((k, i) => { k.style.zIndex = i; });
+        c._rot = rand(-9, 9);
+      })
+      .to(c, { x: 0, y: 0, scale: 1, rotation: () => c._rot, duration: .6, ease: 'power3.out' })
+      .add(() => { c._fly = false; });
+    if (seen.size === P.length && !done) {
+      done = true;
+      hint.textContent = 'Бәрін көрдің! Тағы лақтыра берсең де болады 😄';
+      wait(500, () => show(btn));
+    }
+  }
+  btn.addEventListener('click', () => go('reasons'));
+  return {
+    el,
+    enter() {
+      stack.innerHTML = ''; cards = []; seen = new Set(); done = false;
+      hide(btn);
+      count.textContent = `0/${P.length}`;
+      hint.textContent = 'Фотоны саусақпен лақтырып көр 👉';
+      for (let i = P.length - 1; i >= 0; i--) { const c = makePol(P[i], i); stack.appendChild(c); cards.push(c); }
+      cards.forEach((c, i) => { c.style.zIndex = i; gsap.set(c, { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: c._rot }); });
+      if (!RM) gsap.from(cards, { y: -innerHeight, rotation: () => rand(-60, 60), duration: .8, stagger: .09, ease: 'back.out(1.1)', delay: .45 });
+    },
+    leave() { cards.forEach(c => gsap.killTweensOf(c)); },
+  };
+})();
+
+/* =====================================================================
+   5. 5 себеп: аударылатын карточкалар
+   ===================================================================== */
+const S_reasons = (() => {
+  const el = $('#s-reasons'), grid = $('#grid'), hint = $('#rsHint'), btn = $('#rsNext');
+  const COLORS = ['linear-gradient(145deg,#ff9ab5,#f06d93)', 'linear-gradient(145deg,#c6b3f7,#9f86ea)', 'linear-gradient(145deg,#ffc39e,#ff9a8a)', 'linear-gradient(145deg,#ff8fb0,#c2245a)', 'linear-gradient(145deg,#b8a3f3,#ff8fb0)'];
+  let flipped = new Set();
+  btn.addEventListener('click', () => go('game'));
+  return {
+    el,
+    enter() {
+      grid.innerHTML = ''; flipped = new Set();
+      hide(btn);
+      hint.textContent = 'Бес себеп бар. Карточканы бас 👆';
+      CONFIG.reasons.forEach((r, i) => {
+        const card = document.createElement('button');
+        card.className = 'flip';
+        card.setAttribute('aria-label', `${i + 1}-себеп`);
+        card.innerHTML = `<div class="flip-in"><div class="face front" style="background:${COLORS[i % 5]}"><b>${i + 1}</b><span>себеп</span><small>бас 👆</small></div><div class="face back"></div></div>`;
+        card.querySelector('.back').textContent = r;
+        const inner = card.querySelector('.flip-in');
+        let f = false;
+        card.addEventListener('click', () => {
+          f = !f;
+          gsap.to(inner, { rotationY: f ? 180 : 0, duration: RM ? .01 : .75, ease: 'back.out(1.5)' }); SFX.flip();
+          if (!RM) gsap.fromTo(card, { scale: .94 }, { scale: 1, duration: .5, ease: 'elastic.out(1,.5)' });
+          if (f && !flipped.has(i)) {
+            flipped.add(i); vibrate(12);
+            if (flipped.size === CONFIG.reasons.length) {
+              hint.textContent = 'Бұл бесеуі ғана, қалғаны тізімге сыймады 😌';
+              boom({ origin: { x: .5, y: .5 }, particleCount: RM ? 20 : 60 });
+              wait(500, () => show(btn));
+            }
+          }
+        });
+        grid.appendChild(card);
+      });
+      if (!RM) gsap.fromTo(grid.children, { scale: .6, rotation: () => rand(-12, 12), autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: 1, duration: .6, stagger: .08, ease: 'back.out(1.8)', delay: .55 });
+    },
+  };
+})();
+
+/* =====================================================================
+   6. Ойын: Matter.js жүрекшелер
+   ===================================================================== */
+const S_game = (() => {
+  const el = $('#s-game'), box = $('#game'), cv = $('#gCanvas'), fxL = $('#gFx'), cnt = $('#gCount'), hint = $('#gHint'), btn = $('#gNext');
+  const TOTAL = 10, HC = ['#ff6f91', '#ff8fb0', '#b3173f', '#c6b3f7', '#ffb3c6'];
+  let M = window.Matter, engine = null, mouse = null, mc = null, hearts = [], raf = 0, ctx, W = 0, H = 0, dpr = 1, R = 22;
+  let collected = 0, finished = false, basket = null, bump = 0, fx = [], acc = 0, last = 0;
+  btn.addEventListener('click', () => go('secret'));
+
+  function heartPath(c, s) {
+    c.beginPath();
+    c.moveTo(0, s * .95);
+    c.bezierCurveTo(-s * 1.55, -s * .05, -s * .8, -s * 1.3, 0, -s * .5);
+    c.bezierCurveTo(s * .8, -s * 1.3, s * 1.55, -s * .05, 0, s * .95);
+    c.closePath();
+  }
+  function cleanup() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (M && mouse) M.Mouse.clearSourceEvents(mouse);
+    if (M && engine) { M.Composite.clear(engine.world, false); M.Engine.clear(engine); }
+    engine = mouse = mc = null; hearts = []; fx = [];
+    fxL.innerHTML = '';
+    gsap.set(cv, { autoAlpha: 1 });
+  }
+  function setup() {
+    cleanup();
+    collected = 0; finished = false; bump = 0;
+    cnt.textContent = `0/${TOTAL}`;
+    hint.textContent = 'Ұстап ал да, себетке лақтыр 🧺';
+    hide(btn);
+    W = box.clientWidth; H = box.clientHeight;
+    if (!M) { hint.textContent = 'Ойын жүктелмеді 😿 Интернетті тексер'; show(btn); return; }
+    dpr = Math.max(1, Math.min(2, Math.round(devicePixelRatio || 1)));
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cv.setAttribute('data-pixel-ratio', dpr);
+    ctx = cv.getContext('2d');
+    R = Math.max(19, Math.min(27, W / 14));
+    const { Engine, Bodies, Composite, Mouse, MouseConstraint, Events, Body } = M;
+    engine = Engine.create();
+    engine.gravity.y = 1;
+    const T = 200;
+    Composite.add(engine.world, [
+      Bodies.rectangle(W / 2, H + T / 2, W + T * 2, T, { isStatic: true }),
+      Bodies.rectangle(-T / 2, H / 2 - 800, T, H + 1800, { isStatic: true }),
+      Bodies.rectangle(W + T / 2, H / 2 - 800, T, H + 1800, { isStatic: true }),
+      Bodies.rectangle(W / 2, -1700, W + T * 2, T, { isStatic: true }),
+    ]);
+    const bw = Math.min(150, W * .44);
+    basket = { x: W / 2 - bw / 2, y: 14, w: bw, h: Math.min(96, H * .2) };
+    for (let i = 0; i < TOTAL; i++) {
+      wait(300 + i * 140, () => {
+        if (!engine) return;
+        let x, k = 0;
+        do { x = R + Math.random() * (W - 2 * R); k++; } while (Math.abs(x - W / 2) < bw / 2 + R && k < 30);
+        const b = Bodies.circle(x, -R - Math.random() * 80, R, { restitution: .5, friction: .03, frictionAir: .012, density: .002 });
+        b.plugin = { touched: false, gone: false, col: HC[i % HC.length] };
+        Body.setAngularVelocity(b, rand(-.12, .12));
+        hearts.push(b);
+        Composite.add(engine.world, b);
+      });
+    }
+    mouse = Mouse.create(cv);
+    mc = MouseConstraint.create(engine, { mouse, constraint: { stiffness: .22, damping: .08, render: { visible: false } } });
+    Composite.add(engine.world, mc);
+    Events.on(mc, 'startdrag', e => { if (e.body && e.body.plugin) { e.body.plugin.touched = true; vibrate(8); SFX.pop(); } });
+    last = 0; acc = 0;
+    raf = requestAnimationFrame(frame);
+  }
+  function collect(b) {
+    b.plugin.gone = true;
+    if (mc.body === b) { mc.body = null; mc.constraint.bodyB = null; }
+    M.Composite.remove(engine.world, b);
+    collected++;
+    cnt.textContent = `${collected}/${TOTAL}`;
+    fx.push({ x: b.position.x, y: b.position.y, t: 0, c: b.plugin.col });
+    bump = 1; vibrate(15);
+    gsap.fromTo(cnt, { scale: 1.35 }, { scale: 1, duration: .4, ease: 'back.out(3)' });
+    if (collected === 5) hint.textContent = 'Жартысы дайын, жарайсың! 🔥'; SFX.collect(collected);
+    if (collected === TOTAL) finish();
+  }
+  function finish() {
+    finished = true;
+    hint.textContent = 'Міне, жүрегім толық сенікі 💗';
+    const bx = basket.x + basket.w / 2, by = basket.y + basket.h / 2, cx = W / 2, cy = H / 2;
+    const minis = [];
+    for (let i = 0; i < TOTAL; i++) {
+      const m = document.createElement('div');
+      m.className = 'mh'; m.innerHTML = heartSVG(HC[i % HC.length]);
+      fxL.appendChild(m); minis.push(m);
+    }
+    const big = document.createElement('div');
+    big.className = 'big-heart'; big.innerHTML = heartSVG('#e0305f');
+    fxL.appendChild(big);
+    gsap.set(minis, { x: bx - 15, y: by - 15, scale: .4 });
+    gsap.set(big, { scale: 0 });
+    gsap.timeline()
+      .to(cv, { autoAlpha: .35, duration: .6 }, 0)
+      .to(minis, { x: (i) => cx - 15 + Math.cos(i / TOTAL * Math.PI * 2) * 95, y: (i) => cy - 15 + Math.sin(i / TOTAL * Math.PI * 2) * 95, scale: 1.2, rotation: () => rand(-40, 40), duration: RM ? .01 : .8, stagger: .04, ease: 'back.out(1.6)' }, 0)
+      .to(minis, { rotation: '+=360', duration: RM ? .01 : .7, ease: 'none' })
+      .to(minis, { x: cx - 15, y: cy - 15, scale: .2, autoAlpha: 0, duration: RM ? .01 : .45, stagger: .03, ease: 'power3.in' })
+      .to(big, { scale: 1, duration: RM ? .2 : .9, ease: 'elastic.out(1,.45)' }, '-=.15')
+      .add(() => {
+        big.classList.add('pulse');
+        heartBurst(big, RM ? 25 : 100);
+        vibrate([30, 40, 60]); SFX.fanfare();
+        cancelAnimationFrame(raf); raf = 0;
+      })
+      .add(() => show(btn), '+=.3');
+  }
+  function drawBasket(t) {
+    const { x, y, w, h } = basket;
+    const b = bump > 0 ? Math.sin(bump * Math.PI) * 7 : 0;
+    bump = Math.max(0, bump - .06);
+    const top = y + h * .42;
+    ctx.save();
+    ctx.translate(0, b);
+    if (mc && mc.body) {
+      ctx.save();
+      ctx.setLineDash([8, 8]); ctx.lineDashOffset = -t / 30;
+      ctx.strokeStyle = 'rgba(179,23,63,.45)'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x - 8, y - 6, w + 16, h + 14, 18); else ctx.rect(x - 8, y - 6, w + 16, h + 14);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(x + w / 2, top + 2, w * .34, Math.PI, 0); ctx.stroke();
+    // ішіндегі жүрекшелер
+    for (let i = 0; i < collected; i++) {
+      const px = x + w * (.2 + (i % 5) * .15), py = top + 4 - Math.floor(i / 5) * 9;
+      ctx.save(); ctx.translate(px, py); ctx.rotate((i % 2 ? .3 : -.3));
+      heartPath(ctx, 9); ctx.fillStyle = HC[i % HC.length]; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.moveTo(x, top); ctx.lineTo(x + w, top);
+    ctx.lineTo(x + w * .88, y + h - 6); ctx.quadraticCurveTo(x + w * .87, y + h, x + w * .8, y + h);
+    ctx.lineTo(x + w * .2, y + h); ctx.quadraticCurveTo(x + w * .13, y + h, x + w * .12, y + h - 6);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, top, 0, y + h); g.addColorStop(0, '#ddd0ff'); g.addColorStop(1, '#b9a4f3');
+    ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(74,47,61,.25)';
+    ctx.beginPath(); ctx.moveTo(x + w * .05, top + (y + h - top) * .45); ctx.lineTo(x + w * .95, top + (y + h - top) * .45); ctx.stroke();
+    ctx.fillStyle = INK; ctx.font = '900 15px Nunito, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(`${collected}/${TOTAL}`, x + w / 2, top + (y + h - top) * .72);
+    ctx.restore();
+  }
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    if (!last) last = t;
+    acc += Math.min(t - last, 100); last = t;
+    let steps = 0;
+    while (acc >= 1000 / 60 && steps < 3) { M.Engine.update(engine, 1000 / 60); acc -= 1000 / 60; steps++; }
+    if (steps === 3) acc = 0;
+    if (!finished) {
+      for (const b of hearts) {
+        if (b.plugin.gone || !b.plugin.touched) continue;
+        const p = b.position;
+        if (p.x > basket.x - 8 && p.x < basket.x + basket.w + 8 && p.y > basket.y - 8 && p.y < basket.y + basket.h + 6) collect(b);
+      }
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    drawBasket(t);
+    for (const b of hearts) {
+      if (b.plugin.gone) continue;
+      const held = mc && mc.body === b;
+      ctx.save();
+      ctx.translate(b.position.x, b.position.y); ctx.rotate(b.angle);
+      if (held) ctx.scale(1.12, 1.12);
+      heartPath(ctx, R * 1.02);
+      ctx.fillStyle = b.plugin.col; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.6)';
+      ctx.beginPath(); ctx.ellipse(-R * .42, -R * .38, R * .2, R * .12, -.6, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    for (let i = fx.length - 1; i >= 0; i--) {
+      const f = fx[i]; f.t += .035;
+      if (f.t >= 1) { fx.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = 1 - f.t;
+      ctx.strokeStyle = f.c; ctx.lineWidth = 4 * (1 - f.t);
+      ctx.beginPath(); ctx.arc(f.x, f.y, 10 + f.t * 40, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#b3173f'; ctx.font = '900 18px Nunito, system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('+1', f.x, f.y - 20 - f.t * 30);
+      ctx.restore();
+    }
+  }
+  let lastW = 0;
+  return {
+    el,
+    enter() { setup(); lastW = W; },
+    leave() { cleanup(); },
+    resize() { if (!finished && Math.abs(box.clientWidth - lastW) > 30) { setup(); lastW = W; } },
+  };
+})();
+
+/* =====================================================================
+   7. Сырлы сурет (scratch card)
+   ===================================================================== */
+const S_secret = (() => {
+  const el = $('#s-secret'), box = $('#scratch'), photo = $('#scPhoto'), cv = $('#scCanvas'), cap = $('#scCap'), hint = $('#scHint'), btn = $('#scNext');
+  let ctx, W, H, dpr, drawing = false, lx = 0, ly = 0, revealed = false, lastCheck = 0, moved = 0;
+  btn.addEventListener('click', () => go('date'));
+  function cover() {
+    W = box.clientWidth; H = box.clientHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#d9ccff'); g.addColorStop(.5, '#ffc3d4'); g.addColorStop(1, '#ffdfc9');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const p = new Path2D(HEART_D);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 26; i++) {
+      ctx.save();
+      ctx.translate(rnd() * W, rnd() * H); ctx.rotate(rnd() - .5); const s = .6 + rnd() * 1.1; ctx.scale(s, s); ctx.translate(-12, -12);
+      ctx.fillStyle = `rgba(255,255,255,${.25 + rnd() * .3})`; ctx.fill(p);
+      ctx.restore();
+    }
+    ctx.fillStyle = '#fff';
+    ctx.font = '900 64px Nunito, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(179,23,63,.35)'; ctx.shadowBlur = 12;
+    ctx.fillText('?', W / 2, H / 2 - 26);
+    ctx.font = '900 22px Nunito, system-ui, sans-serif';
+    ctx.fillText('Өшір мені 👆', W / 2, H / 2 + 30);
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(36, W * .15);
+  }
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function scratchTo(x, y) {
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(x, y); ctx.stroke();
+    moved += Math.hypot(x - lx, y - ly);
+    lx = x; ly = y;
+    const now = performance.now();
+    if (now - lastCheck > 180) { lastCheck = now; check(); }
+  }
+  function check() {
+    const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    let clear = 0, tot = 0;
+    for (let i = 3; i < d.length; i += 4 * 23) { tot++; if (d[i] < 100) clear++; }
+    const r = clear / tot;
+    if (r > .25 && r < .5) hint.textContent = 'Тағы кішкене… 👀';
+    if (r > .55) reveal();
+  }
+  function reveal() {
+    if (revealed) return;
+    revealed = true; drawing = false;
+    hint.textContent = 'Міне! 😍';
+    gsap.to(cv, { autoAlpha: 0, duration: .7 });
+    if (!RM) gsap.fromTo(photo, { scale: 1.12 }, { scale: 1, duration: 1.2, ease: 'power3.out' });
+    heartBurst(box, RM ? 25 : 90); vibrate([20, 30, 40]);
+    cap.textContent = CONFIG.secret.caption; show(cap, .3);
+    wait(900, () => show(btn)); SFX.chime(); SFX.sparkle(10);
+  }
+  cv.addEventListener('pointerdown', e => {
+    if (revealed) return;
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    drawing = true;
+    [lx, ly] = pos(e);
+    scratchTo(lx + .1, ly + .1);
+  });
+  cv.addEventListener('pointermove', e => { if (drawing && !revealed) { const [x, y] = pos(e); scratchTo(x, y); } });
+  const stop = () => { if (drawing) { drawing = false; if (!revealed) check(); } };
+  cv.addEventListener('pointerup', stop);
+  cv.addEventListener('pointercancel', stop);
+  let lastW = 0;
+  return {
+    el,
+    enter() {
+      revealed = false; drawing = false; moved = 0;
+      gsap.set(cv, { autoAlpha: 1 }); gsap.set(photo, { scale: 1 });
+      hide(btn); hide(cap); cap.textContent = '';
+      hint.textContent = 'Бетін саусақпен өшіріп көр';
+      loadInto(photo, CONFIG.secret.src, 'Ең әдемі фото осында болады');
+      cover(); lastW = W;
+    },
+    resize() { if (!revealed && Math.abs(box.clientWidth - lastW) > 20) { cover(); lastW = W; } },
+  };
+})();
+
+/* =====================================================================
+   8. Свиданиеге барасың ба?
+   ===================================================================== */
+const S_date = (() => {
+  const el = $('#s-date'), area = $('#dateArea'), yes = $('#yesBtn'), no = $('#noBtn'), sub = $('#dateSub'), q = $('#dateQ');
+  q.textContent = CONFIG.dateQuestion;
+  const cat = makeCat($('#dateCat'));
+  let tries = 0, giveUp = false, readyAt = 0, accepted = false;
+  function escape() {
+    if (giveUp || accepted) return;
+    tries++;
+    vibrate(15);
+    const msg = CONFIG.noTexts[Math.min(tries - 1, CONFIG.noTexts.length - 1)]; SFX.boing();
+    sub.textContent = msg;
+    cat.mood('sad', 1500); cat.say(msg, 1500);
+    const ys = 1 + tries * .13;
+    gsap.to(yes, { scale: ys, duration: .4, ease: 'back.out(2)' });
+    if (tries >= 5) {
+      giveUp = true; readyAt = performance.now() + 450;
+      no.textContent = 'Жарайды, иә 💗';
+      no.classList.add('giveup');
+      gsap.to(no, { left: '50%', top: '86%', scale: 1, rotation: 0, duration: .6, ease: 'elastic.out(1,.6)' });
+      return;
+    }
+    const ns = 1 - tries * .14;
+    const aw = area.clientWidth, ah = area.clientHeight, nw = no.offsetWidth * ns, nh = no.offsetHeight * ns;
+    const yw = yes.offsetWidth * ys, yh = yes.offsetHeight * ys, ycx = yes.offsetLeft, ycy = yes.offsetTop;
+    const curX = parseFloat(gsap.getProperty(no, 'left')) || aw * .72, curY = parseFloat(gsap.getProperty(no, 'top')) || ah / 2;
+    let nx = curX, ny = curY;
+    for (let k = 0; k < 40; k++) {
+      const x = rand(nw / 2 + 4, aw - nw / 2 - 4), y = rand(nh / 2 + 4, ah - nh / 2 - 4);
+      const overlap = Math.abs(x - ycx) < (yw + nw) / 2 + 10 && Math.abs(y - ycy) < (yh + nh) / 2 + 10;
+      if (!overlap && Math.hypot(x - curX, y - curY) > 70) { nx = x; ny = y; break; }
+    }
+    gsap.to(no, { left: nx, top: ny, scale: ns, rotation: rand(-14, 14), duration: RM ? .01 : .35, ease: 'back.out(2)' });
+  }
+  function accept() {
+    if (accepted) return;
+    accepted = true;
+    sub.textContent = 'Ураа! Мен де сені қатты жақсы көрем 🥰';
+    q.textContent = 'Иә деді! 💗';
+    cat.mood('happy'); cat.say('Ураааа! 🥳', 2500);
+    if (!RM) gsap.timeline().add(cat.squish).add(cat.squish, .8).add(cat.squish, 1.6);
+    gsap.to([yes, no], { autoAlpha: 0, scale: .6, duration: .3 });
+    boom({ origin: { x: .15, y: .8 }, angle: 60, spread: 70, particleCount: RM ? 25 : 90, startVelocity: 50 });
+    boom({ origin: { x: .85, y: .8 }, angle: 120, spread: 70, particleCount: RM ? 25 : 90, startVelocity: 50 });
+    vibrate([40, 40, 80]); SFX.fanfare();
+    wait(2600, () => go('final'));
+  }
+  no.addEventListener('pointerdown', e => { if (!giveUp) { e.preventDefault(); escape(); } });
+  no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !giveUp) escape(); });
+  no.addEventListener('click', e => { if (giveUp && performance.now() > readyAt) accept(); });
+  no.addEventListener('keydown', e => { if (!giveUp && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); escape(); } });
+  yes.addEventListener('click', accept);
+  return {
+    el,
+    enter() {
+      tries = 0; giveUp = false; accepted = false;
+      no.textContent = 'Жоқ'; no.classList.remove('giveup');
+      gsap.set([yes, no], { clearProps: 'all' });
+      gsap.set([yes, no], { xPercent: -50, yPercent: -50, scale: 1, rotation: 0, autoAlpha: 1 });
+      sub.textContent = 'Ойланып жауап бер 😌';
+      q.textContent = CONFIG.dateQuestion;
+      cat.mood(null);
+      wait(1000, () => cat.say('Тек ойлан, жарай ма? 🥺', 2000));
+    },
+  };
+})();
+
+/* =====================================================================
+   9. Финал
+   ===================================================================== */
+const S_final = (() => {
+  const el = $('#s-final'), cv = $('#fCanvas'), fText = $('#fText'), caret = $('#caret'), letterBox = $('#fLetter'), again = $('#againBtn'), space = el.querySelector('.f-space');
+  const cat = makeCat($('#fCat'));
+  let ctx, W, H, dpr, raf = 0, parts = [], stars = [], t0 = 0, typing = false, shoot = null, hc = { x: 0, y: 0 };
+  const NAME_C = ['#ffd9e3', '#ffb8cb', '#fff7ef', '#e6dcff', '#ffc9a8'], HEART_C = ['#ff4d7d', '#ff8fb0', '#ffb3c6', '#ff6f91'];
+  function size() {
+    W = el.clientWidth; H = el.clientHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx = cv.getContext('2d');
+  }
+  function targets() {
+    const r = space.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const ox = r.left - er.left, oy = r.top - er.top, w = Math.round(r.width), h = Math.round(r.height);
+    const off = document.createElement('canvas'); off.width = w; off.height = h;
+    const o = off.getContext('2d', { willReadFrequently: true });
+    o.fillStyle = '#fff';
+    const hs = h * .19;
+    hc = { x: ox + w / 2, y: oy + h * .27 };
+    o.save(); o.translate(w / 2, h * .27); o.scale(hs / 11, hs / 11); o.translate(-12, -12.5); o.fill(new Path2D(HEART_D)); o.restore();
+    const FT = CONFIG.finalTitle || N;
+    let fs = Math.min(w * .24, h * .38);
+    o.textAlign = 'center'; o.textBaseline = 'middle';
+    do { o.font = `900 ${fs}px Nunito, system-ui, sans-serif`; fs -= 2; } while (o.measureText(FT).width > w * .9 && fs > 20);
+    o.fillText(FT, w / 2, h * .72);
+    const d = o.getImageData(0, 0, w, h).data;
+    const MAX = RM ? 450 : 950;
+    let step = 3, pts;
+    do {
+      pts = [];
+      for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 140) pts.push({ x: ox + x + rand(-.9, .9), y: oy + y + rand(-.9, .9), heart: y < h * .5 });
+      step++;
+    } while (pts.length > MAX && step < 12);
+    return pts;
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const t = (now - t0) / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      ctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t * s.sp + s.ph));
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(s.x, s.y, s.r, s.r);
+    }
+    ctx.globalAlpha = 1;
+    if (!RM) {
+      if (!shoot && Math.random() < .006) shoot = { x: rand(W * .3, W), y: rand(0, H * .3), l: 0 };
+      if (shoot) {
+        shoot.l += .025;
+        const x = shoot.x - shoot.l * 260, y = shoot.y + shoot.l * 130;
+        const g = ctx.createLinearGradient(x, y, x + 60, y - 30);
+        g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 60, y - 30); ctx.stroke();
+        if (shoot.l >= 1) shoot = null;
+      }
+    }
+    if (t > 1.6 && parts.length) {
+      const a = Math.min(1, (t - 1.6) / 1.5) * .35;
+      const g = ctx.createRadialGradient(hc.x, hc.y + 40, 10, hc.x, hc.y + 40, W * .55);
+      g.addColorStop(0, `rgba(255,120,160,${a})`); g.addColorStop(1, 'rgba(255,120,160,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    const pulse = 1 + Math.max(0, Math.sin(t * 5)) * .07;
+    for (const p of parts) {
+      let tx = p.tx, ty = p.ty;
+      if (p.heart) { tx = hc.x + (p.tx - hc.x) * pulse; ty = hc.y + (p.ty - hc.y) * pulse; }
+      if (t > p.d) { p.x += (tx - p.x) * .075; p.y += (ty - p.y) * .075; }
+      else { p.y -= .5; p.x += Math.sin(now / 400 + p.ph) * .4; }
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.s, p.s);
+    }
+  }
+  function type(text) {
+    const chars = Array.from(text);
+    let i = 0;
+    typing = true;
+    fText.textContent = '';
+    caret.style.display = '';
+    const step = () => {
+      if (!typing) return;
+      i++;
+      fText.textContent = chars.slice(0, i).join('');
+      letterBox.scrollTop = letterBox.scrollHeight;
+      if (i >= chars.length) return finishType();
+      const ch = chars[i - 1]; if (i % 3 === 0) SFX.tick(0);
+      wait(/[.!?…]/.test(ch) ? 260 : ch === '\n' ? 180 : ch === ',' ? 140 : 38, step);
+    };
+    step();
+  }
+  function finishType() {
+    typing = false;
+    fText.textContent = CONFIG.letter;
+    caret.style.display = 'none';
+    if (gsap.getProperty(again, 'autoAlpha') < .5) show(again, .3);
+  }
+  letterBox.addEventListener('click', () => { if (typing) finishType(); });
+  again.addEventListener('click', () => go('env'));
+  return {
+    el,
+    enter() {
+      size();
+      parts = [];
+      stars = Array.from({ length: RM ? 40 : 90 }, () => ({ x: rand(0, W), y: rand(0, H * .85), r: rand(.8, 2.2), ph: rand(0, 6.3), sp: rand(.4, 1.8) }));
+      fText.textContent = ''; caret.style.display = 'none';
+      hide(again);
+      cat.mood(null); $('#fCat').classList.remove('dance');
+      gsap.set([letterBox, cat.wrap], { autoAlpha: 0 });
+      t0 = performance.now();
+      raf = requestAnimationFrame(frame);
+      const build = () => {
+        if (cur !== S_final) return;
+        parts = targets().map(p => ({
+          x: rand(0, W), y: rand(H * .3, H * 1.05), tx: p.x, ty: p.y, heart: p.heart,
+          c: pick(p.heart ? HEART_C : NAME_C), s: rand(1.8, 2.8), d: rand(.2, 1.1) + (p.heart ? 0 : .35), ph: rand(0, 6.3),
+        }));
+        if (RM) parts.forEach(p => { p.x = p.tx; p.y = p.ty; p.d = 0; });
+        t0 = performance.now();
+      };
+      (document.fonts && document.fonts.load ? document.fonts.load(`900 80px Nunito`) : Promise.resolve()).catch(() => {}).then(() => wait(250, build));
+      wait(2700, () => {
+        boom({ origin: { x: .1, y: .95 }, angle: 65, spread: 60, particleCount: RM ? 25 : 110, startVelocity: 60 });
+        boom({ origin: { x: .9, y: .95 }, angle: 115, spread: 60, particleCount: RM ? 25 : 110, startVelocity: 60 });
+        gsap.fromTo(cat.wrap, { autoAlpha: 0, y: RM ? 0 : 30 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'back.out(2)' });
+        cat.mood('happy'); $('#fCat').classList.add('dance');
+        cat.say('Биле! 💃', 1800); SFX.fanfare();
+      });
+      wait(3300, () => {
+        gsap.fromTo(letterBox, { autoAlpha: 0, y: RM ? 0 : 30 }, { autoAlpha: 1, y: 0, duration: .55, ease: 'power3.out' });
+        if (RM) finishType(); else wait(500, () => type(CONFIG.letter));
+      });
+    },
+    leave() { cancelAnimationFrame(raf); raf = 0; typing = false; },
+    resize() {
+      if (!W || Math.abs(el.clientWidth - W) < 20 && Math.abs(el.clientHeight - H) < 120) return;
+      size();
+      const pts = targets();
+      parts.forEach((p, i) => { const q = pts[i % pts.length]; p.tx = q.x; p.ty = q.y; p.heart = q.heart; });
+    },
+  };
+})();
+
+/* ---------- іске қосу ---------- */
+const SCREENS = { env: S_env, check: S_check, quiz: S_quiz, mem: S_mem, reasons: S_reasons, game: S_game, secret: S_secret, date: S_date, final: S_final };
+document.title = `${N}, саған хат 💌`;
+// ешқандай скролл болмасын
+app.addEventListener("scroll", () => { app.scrollTop = 0; app.scrollLeft = 0; });
+let rzT;
+addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { cur && cur.resize && cur.resize(); }, 200); });
+// фотоларды алдын ала жүктеп қою
+[...CONFIG.photos.map(p => p.src), CONFIG.secret.src].forEach(s => { const i = new Image(); i.src = s; });
+go(location.hash.slice(1) in SCREENS ? location.hash.slice(1) : 'env');
+</script>
+</body>
+</html>
