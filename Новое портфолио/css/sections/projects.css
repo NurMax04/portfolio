@@ -84,6 +84,14 @@
 .shot { position: relative; flex: 1; overflow: hidden; background: #0b1210; }
 .shot img { position: absolute; left: 0; top: 0; width: 100%; height: auto; transition: transform 1.2s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .project:hover .shot img { will-change: transform; } }
+/* Touch devices (iPhone): no hover-scroll, so show only the top of the shot as a
+   normal in-flow image, and keep the laptop flat. iOS Safari left a tall,
+   absolutely positioned image inside a rotateY/rotateX box unpainted. */
+@media (hover: none), (pointer: coarse) {
+  .shot img { position: static; display: block; height: 100%; object-fit: cover; object-position: top; transition: none; }
+  .laptop, .alt .laptop, .project.featured:hover .laptop, .project.featured.alt:hover .laptop { transform: translateY(-50%) rotate(-2deg); }
+  .alt .laptop, .project.featured.alt:hover .laptop { transform: translateY(-50%) rotate(2deg); }
+}
 
 .m-dyson { background: radial-gradient(circle at 80% 0%, rgba(197, 44, 140, .35), transparent 55%), radial-gradient(circle at 0% 100%, rgba(0, 214, 143, .12), transparent 55%), #0b0a0d; }
 .m-fashion { background: radial-gradient(circle at 20% 0%, rgba(230, 40, 110, .35), transparent 55%), radial-gradient(circle at 100% 100%, rgba(0, 214, 143, .25), transparent 55%), #090c0b; }
