@@ -2,7 +2,7 @@
    Section 03: Projects
    ========================================================= */
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px 26px; align-items: start; }
-.project:nth-child(4) { margin-top: 70px; }
+.project.stagger { margin-top: 70px; }
 .projects-note { margin-top: 50px; color: var(--muted); font-size: 13px; }
 
 /* ---------- Card base ---------- */
@@ -105,9 +105,61 @@
 .el-purple b { display: block; width: 45%; height: 10px; border-radius: 4px; background: rgba(255, 255, 255, .9); }
 .el-purple b.s { height: 5px; background: rgba(255, 255, 255, .45); }
 
+/* ---------- Group labels inside the grid ---------- */
+.projects-group { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; margin-bottom: -28px; font-family: var(--f-brand); font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+.projects-group::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.projects-group:not(:first-child) { margin-top: 30px; }
+
+/* ---------- Own product: NURMAX Menu (a different kind of card) ---------- */
+.project.product { grid-column: 1 / -1; }
+.project.product .pm {
+  aspect-ratio: auto; min-height: 580px; display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 30px; padding: 56px; place-items: initial;
+  border: 1px solid transparent; border-radius: 24px;
+  background:
+    radial-gradient(circle at 75% 45%, rgba(0, 214, 143, .2), transparent 50%) padding-box,
+    radial-gradient(rgba(241, 243, 241, .07) 1px, transparent 1.5px) 0 0 / 18px 18px padding-box,
+    linear-gradient(#050807, #050807) padding-box,
+    conic-gradient(from var(--pm-a, 0deg), rgba(0, 214, 143, .7), rgba(241, 243, 241, .06) 25%, rgba(241, 243, 241, .06) 60%, rgba(43, 255, 180, .7) 85%, rgba(0, 214, 143, .7)) border-box;
+  animation: pmBorder 8s linear infinite;
+}
+@property --pm-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes pmBorder { to { --pm-a: 360deg; } }
+.pm-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.pm-badge { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #00140c; background: var(--green); }
+.pm-title { font-family: var(--f-brand); font-size: clamp(34px, 4.4vw, 66px); line-height: 1; letter-spacing: .02em; }
+.pm-title em { font-style: normal; color: var(--green); }
+.pm-desc { color: var(--muted); max-width: 460px; font-size: 16px; }
+.pm-features { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; max-width: 480px; }
+.pm-features li { padding: 7px 13px; border-radius: 100px; font-size: 12px; font-weight: 600; border: 1px solid var(--line); background: rgba(241, 243, 241, .03); transition: border-color .4s, color .4s; }
+.project.product:hover .pm-features li { border-color: rgba(0, 214, 143, .35); color: var(--green); }
+.project.product:hover .feat-link { box-shadow: 0 10px 40px -5px rgba(0, 214, 143, .6); gap: 16px; }
+
+/* Three phones fanned out + a QR scan frame */
+.pm-stage { position: relative; height: 100%; min-height: 460px; }
+.pm-phone { position: absolute; top: 50%; left: 50%; width: 34%; aspect-ratio: 360 / 752; border-radius: 26px; overflow: hidden; border: 5px solid #1a211e; background: #f3f3f1; box-shadow: 0 30px 60px rgba(0, 0, 0, .7); transition: transform 1s var(--ease); }
+.pm-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.p-back-l { transform: translate(-112%, -46%) rotate(-9deg) scale(.88); filter: brightness(.7); }
+.p-back-r { transform: translate(12%, -46%) rotate(9deg) scale(.88); filter: brightness(.7); }
+.p-front { z-index: 2; transform: translate(-50%, -52%); box-shadow: 0 40px 80px rgba(0, 0, 0, .8), 0 0 50px rgba(0, 214, 143, .2); }
+.project.product:hover .p-back-l { transform: translate(-128%, -48%) rotate(-13deg) scale(.9); }
+.project.product:hover .p-back-r { transform: translate(28%, -48%) rotate(13deg) scale(.9); }
+.project.product:hover .p-front { transform: translate(-50%, -56%); }
+.pm-scan { position: absolute; z-index: 3; left: 2%; bottom: 4%; width: 92px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 14px; background: rgba(5, 10, 8, .85); backdrop-filter: blur(6px); box-shadow: 0 20px 40px rgba(0, 0, 0, .6); overflow: hidden; animation: float 6s ease-in-out infinite; }
+.pm-scan svg { width: 56%; height: auto; }
+.pm-scan i { position: absolute; width: 18px; height: 18px; border: 2px solid var(--green); }
+.pm-scan i:nth-child(1) { top: 8px; left: 8px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
+.pm-scan i:nth-child(2) { top: 8px; right: 8px; border-left: 0; border-bottom: 0; border-radius: 0 6px 0 0; }
+.pm-scan i:nth-child(3) { bottom: 8px; left: 8px; border-right: 0; border-top: 0; border-radius: 0 0 0 6px; }
+.pm-scan i:nth-child(4) { bottom: 8px; right: 8px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
+.pm-line { position: absolute; left: 12%; right: 12%; top: 0; height: 2px; background: var(--green-2); box-shadow: 0 0 12px var(--green); animation: pmScan 2.4s ease-in-out infinite alternate; }
+@keyframes pmScan { from { transform: translateY(14px); } to { transform: translateY(76px); } }
+.product-tag { color: #00140c; background: var(--green); border-color: var(--green); font-weight: 700; }
+
 @media (max-width: 960px) {
+  .project.product .pm { grid-template-columns: 1fr; padding: 36px 28px; }
+  .pm-stage { min-height: 400px; }
   .projects-grid { grid-template-columns: 1fr 1fr; }
-  .project:nth-child(4) { margin-top: 0; }
+  .project.stagger { margin-top: 0; }
   .project.featured.alt .project-media { grid-template-columns: 1fr; }
   .project.featured.alt .feat-devices { order: 0; }
   .project.featured .project-media { grid-template-columns: 1fr; padding: 36px 28px; }
@@ -117,4 +169,8 @@
   .projects-grid { grid-template-columns: 1fr; }
   .feat-devices { min-height: 240px; }
   .feat-facts { gap: 18px; }
+  .pm-stage { min-height: 330px; }
+  .pm-phone { width: 40%; border-radius: 20px; border-width: 4px; }
+  .pm-scan { width: 70px; left: 0; bottom: 0; }
+  @keyframes pmScan { from { transform: translateY(10px); } to { transform: translateY(56px); } }
 }
