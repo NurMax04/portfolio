@@ -2,7 +2,7 @@
    Section 03: Projects
    ========================================================= */
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px 26px; align-items: start; }
-.project:nth-child(3) { margin-top: 70px; }
+.project:nth-child(4) { margin-top: 70px; }
 .projects-note { margin-top: 50px; color: var(--muted); font-size: 13px; }
 
 /* ---------- Card base ---------- */
@@ -65,12 +65,25 @@
 .phone-notch { position: absolute; top: 6px; left: 50%; width: 34%; height: 12px; border-radius: 10px; background: #000; transform: translateX(-50%); z-index: 2; }
 .project.featured:hover .phone { transform: rotate(0deg) translateY(-14px); }
 
+/* ---------- Featured, mirrored: Хафиза (devices left, burgundy glow) ---------- */
+.project.featured.alt .project-media { grid-template-columns: 1.1fr .9fr; }
+.project.featured.alt .feat-devices { order: -1; }
+.mh { background: radial-gradient(circle at 15% 20%, rgba(150, 24, 58, .38), transparent 55%), radial-gradient(circle at 90% 100%, rgba(0, 214, 143, .1), transparent 50%), linear-gradient(200deg, #140b0e, #070a09); }
+.mh::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at 30% 50%, #000, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 30% 50%, #000, transparent 70%); pointer-events: none; }
+.alt .laptop { right: auto; left: 0; transform: translateY(-50%) rotateY(14deg) rotateX(6deg); transform-origin: left center; }
+.project.featured.alt:hover .laptop { transform: translateY(-50%) rotateY(4deg) rotateX(2deg); }
+.alt .phone { left: auto; right: 4%; transform: rotate(6deg) translateZ(60px); }
+
 /* ---------- Screenshot cards (scroll on hover) ---------- */
 .project:not(.featured) .project-media { aspect-ratio: 4 / 5; }
 .shot-mock { width: 84%; aspect-ratio: auto; height: 86%; display: flex; flex-direction: column; transform: translateZ(40px) translateY(10%); }
 .project:hover .shot-mock { transform: translateZ(70px) translateY(4%); }
-.shot { position: relative; flex: 1; overflow: hidden; background: #fff; }
-.shot img { position: absolute; left: 0; top: 0; width: 100%; height: auto; transform: translateY(0); transition: transform 1.2s var(--ease); will-change: transform; }
+/* Dark placeholder (never a white box while the image loads) and no permanent
+   will-change: a tall always-on GPU layer inside a 3D-rotated parent renders
+   blank in iOS Safari. The layer is only promoted while the card is hovered. */
+.shot { position: relative; flex: 1; overflow: hidden; background: #0b1210; }
+.shot img { position: absolute; left: 0; top: 0; width: 100%; height: auto; transition: transform 1.2s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .project:hover .shot img { will-change: transform; } }
 
 .m-dyson { background: radial-gradient(circle at 80% 0%, rgba(197, 44, 140, .35), transparent 55%), radial-gradient(circle at 0% 100%, rgba(0, 214, 143, .12), transparent 55%), #0b0a0d; }
 .m-fashion { background: radial-gradient(circle at 20% 0%, rgba(230, 40, 110, .35), transparent 55%), radial-gradient(circle at 100% 100%, rgba(0, 214, 143, .25), transparent 55%), #090c0b; }
@@ -94,7 +107,9 @@
 
 @media (max-width: 960px) {
   .projects-grid { grid-template-columns: 1fr 1fr; }
-  .project:nth-child(3) { margin-top: 0; }
+  .project:nth-child(4) { margin-top: 0; }
+  .project.featured.alt .project-media { grid-template-columns: 1fr; }
+  .project.featured.alt .feat-devices { order: 0; }
   .project.featured .project-media { grid-template-columns: 1fr; padding: 36px 28px; }
   .feat-devices { min-height: 320px; }
 }

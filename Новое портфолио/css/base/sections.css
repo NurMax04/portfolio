@@ -14,14 +14,14 @@
 .about, .services, .projects, .process, .contact { content-visibility: auto; contain-intrinsic-size: auto var(--cis, 1000px); }
 .about { --cis: 1070px; }
 .services { --cis: 1040px; }
-.projects { --cis: 2100px; }
+.projects { --cis: 2870px; }
 .process { --cis: 1170px; }
 .contact { --cis: 1275px; }
 .cv-measure .about, .cv-measure .services, .cv-measure .projects, .cv-measure .process, .cv-measure .contact { content-visibility: visible; }
 @media (max-width: 600px) {
   .about { --cis: 975px; }
   .services { --cis: 2060px; }
-  .projects { --cis: 3260px; }
+  .projects { --cis: 4330px; }
   .process { --cis: 1225px; }
   .contact { --cis: 1270px; }
 }

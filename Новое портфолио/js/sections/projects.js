@@ -22,7 +22,8 @@
   }
 
   /* ---------- Screenshot scroll on hover ---------- */
-  $$('.project').forEach(card => {
+  // Mouse only: on phones a tap fires mouseenter and would jump the shot to the bottom
+  if (fine) $$('.project').forEach(card => {
     const shots = $$('.shot', card);
     if (!shots.length) return;
 
