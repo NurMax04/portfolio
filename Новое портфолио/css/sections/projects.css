@@ -55,6 +55,24 @@
 .feat-link { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 24px; border-radius: 100px; background: var(--green); color: #00140c; font-weight: 700; font-size: 14px; transition: box-shadow .4s, gap .4s var(--ease); }
 .project.featured:hover .feat-link { box-shadow: 0 10px 40px -5px rgba(0, 214, 143, .6); gap: 16px; }
 
+/* Client review inside a featured card */
+.feat-review { position: relative; z-index: 2; grid-column: 1 / -1; order: 5; margin: 14px 0 0; padding: 30px 34px 26px 96px; border-radius: 20px; background: linear-gradient(135deg, rgba(150, 24, 58, .2), rgba(255, 255, 255, .03) 60%); border: 1px solid rgba(255, 255, 255, .09); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.fr-mark { position: absolute; left: 30px; top: 30px; width: 40px; height: auto; color: var(--green); opacity: .9; }
+.feat-review blockquote { font-size: 17px; line-height: 1.65; color: var(--text); max-width: 980px; }
+.feat-review blockquote b { color: var(--green); font-weight: 700; }
+.feat-review figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.fr-ava { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #b3274d, #5e0f24); color: #fff; font-weight: 700; font-size: 17px; box-shadow: 0 0 0 3px rgba(179, 39, 77, .25); }
+.fr-who b { display: block; font-size: 15px; color: var(--text); }
+.fr-who small { font-size: 12px; color: var(--muted); }
+.fr-stars { color: #ffc24b; letter-spacing: 3px; font-size: 15px; }
+.fr-src { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--green); padding: 6px 12px; border-radius: 100px; border: 1px solid rgba(0, 214, 143, .3); background: rgba(0, 214, 143, .08); }
+@media (max-width: 600px) {
+  .feat-review { padding: 64px 20px 20px; border-radius: 16px; }
+  .fr-mark { left: 20px; top: 22px; width: 30px; }
+  .feat-review blockquote { font-size: 15px; }
+  .fr-src { margin-left: 0; }
+}
+
 /* Devices: laptop + phone */
 .feat-devices { position: relative; z-index: 1; height: 100%; min-height: 440px; perspective: 1400px; }
 .laptop { position: absolute; right: 0; top: 50%; width: 100%; border-radius: 14px; overflow: hidden; background: #050807; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .8), 0 0 0 6px rgba(255, 255, 255, .03); transform: translateY(-50%) rotateY(-14deg) rotateX(6deg); transform-origin: right center; transition: transform 1s var(--ease); }
